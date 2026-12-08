@@ -1,214 +1,419 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My PC - أرشيف الكروت والمعالجات وروكي AI</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-        body { background-color: #0b0f19; color: #f3f4f6; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; }
-        header { background-color: #111827; border: 1px solid #1f2937; padding: 15px; border-radius: 12px; max-width: 850px; margin: 0 auto 20px auto; width: 100%; display: flex; justify-content: space-between; align-items: center; }
-        h1 { color: #38bdf8; font-size: 20px; }
-        .sub { color: #9ca3af; font-size: 12px; }
-        main { max-width: 850px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 20px; }
-        section { background-color: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 18px; }
-        h2 { font-size: 15px; color: #38bdf8; margin-bottom: 12px; border-bottom: 1px solid #1f2937; padding-bottom: 8px; }
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-        label { display: block; font-size: 12px; color: #9ca3af; margin-bottom: 5px; font-weight: bold; }
-        select, input[type="text"] { width: 100%; background-color: #030712; border: 1px solid #374151; border-radius: 8px; padding: 10px; color: #fff; font-size: 12px; outline: none; cursor: pointer; }
-        select:focus, input[type="text"]:focus { border-color: #38bdf8; }
-        .btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-        .fix-btn { background-color: #030712; border: 1px solid #374151; border-radius: 8px; padding: 12px; color: #fbbf24; font-size: 12px; text-align: right; cursor: pointer; transition: 0.2s; }
-        .fix-btn:hover { background-color: #1f2937; border-color: #fbbf24; }
-        .upload-box { border: 2px dashed #38bdf8; background-color: #030712; border-radius: 8px; padding: 20px; text-align: center; cursor: pointer; color: #38bdf8; font-size: 12px; display: block; }
-        .chat-box { height: 280px; overflow-y: auto; background-color: #030712; border: 1px solid #1f2937; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-        .msg { padding: 10px 14px; border-radius: 12px; font-size: 12px; max-width: 85%; line-height: 1.5; white-space: pre-line; }
-        .msg-bot { background-color: #1f2937; color: #e5e7eb; align-self: flex-start; border-top-right-radius: 0; }
-        .msg-user { background-color: #0284c7; color: #fff; align-self: flex-end; border-top-left-radius: 0; }
-        .chat-input-container { display: flex; gap: 8px; margin-top: 10px; }
-        .send-btn { background-color: #0284c7; border: none; border-radius: 8px; color: white; padding: 0 20px; font-weight: bold; cursor: pointer; font-size: 13px; }
-        .send-btn:hover { background-color: #0369a1; }
-        footer { text-align: center; font-size: 11px; color: #6b7280; margin-top: 30px; }
-    </style>
-</head>
-<body>
-
-    <header>
-        <div>
-            <h1>My PC 💻 (الأرشيف الشامل وروكي AI)</h1>
-            <p class="sub">أرشيف المعالجات وكروت الشاشة من التأسيس إلى يومنا هذا</p>
-        </div>
-    </header>
-
-    <main>
-        <!-- أرشيف المعالجات وكروت الشاشة الشامل -->
-        <section>
-            <h2>💻 الأرشيف التاريخي الكامل للقطع (من البداية حتى اليوم):</h2>
-            <div class="grid-2">
-                <div>
-                    <label>المعالج (CPU History & Modern):</label>
-                    <select id="cpu">
-                        <optgroup label="Intel الأجيال التاريخية القديمة">
-                            <option value="Intel Pentium / Celeron (العهد القديم)">Intel Pentium / Celeron (التاريخي)</option>
-                            <option value="Intel Core 2 Duo / Quad">Intel Core 2 Duo / Quad</option>
-                        </optgroup>
-                        <optgroup label="Intel Core أجيال البداية">
-                            <option value="Intel Core i3 / i5 / i7 (1st to 4th Gen)">Intel Core (الجيل 1 إلى 4)</option>
-                            <option value="Intel Core i3 / i5 / i7 (5th to 7th Gen)">Intel Core (الجيل 5 إلى 7)</option>
-                        </optgroup>
-                        <optgroup label="Intel Core الأجيال الحديثة">
-                            <option value="Intel Core i3 / i5 / i7 / i9 (8th to 11th Gen)" selected>Intel Core (الجيل 8 إلى 11)</option>
-                            <option value="Intel Core i3 / i5 / i7 / i9 (12th to 14th Gen)">Intel Core (الجيل 12 إلى 14)</option>
-                            <option value="Intel Core Ultra (Series 1 & 2)">Intel Core Ultra (أحدث إصدار)</option>
-                        </optgroup>
-                        <optgroup label="AMD المعالجات التاريخية والحديثة">
-                            <option value="AMD Athlon / Phenom Series">AMD Athlon / Phenom (التاريخي)</option>
-                            <option value="AMD FX Series (FX-6300 / 8350)">AMD FX Series</option>
-                            <option value="AMD Ryzen 3 / 5 / 7 / 9 (1st to 3rd Gen)">AMD Ryzen (الجيل 1 إلى 3)</option>
-                            <option value="AMD Ryzen 5000 / 7000 / 9000 Series">AMD Ryzen (سلاسل 5000 و 7000 و 9000)</option>
-                        </optgroup>
-                    </select>
-                </div>
-
-                <div>
-                    <label>كارت الشاشة (GPU History & Modern):</label>
-                    <select id="gpu">
-                        <optgroup label="الإصدارات التاريخية الأولى">
-                            <option value="3dfx Voodoo / Nvidia Riva TNT (التاريخ العتيق)">3dfx Voodoo / Nvidia Riva TNT</option>
-                            <option value="NVIDIA GeForce 2 / 4 / 6000 / 8000 Series">NVIDIA GeForce (سلاسل 2 إلى 8000)</option>
-                            <option value="ATI Radeon 9000 / HD 2000 / HD 4000 Series">ATI / AMD Radeon (الإصدارات الأولى)</option>
-                        </optgroup>
-                        <optgroup label="سلاسل النقلة النوعية">
-                            <option value="NVIDIA GeForce GTX 200 / 400 / 600 / 700 Series">NVIDIA GTX (سلاسل 200 إلى 700)</option>
-                            <option value="NVIDIA GeForce GTX 900 Series (GTX 960/970/980)">NVIDIA GTX 900 Series</option>
-                            <option value="AMD Radeon HD 7000 / R9 200 / R9 300 Series">AMD Radeon (HD 7000 إلى R9)</option>
-                        </optgroup>
-                        <optgroup label="العصر الذهبي والحديث">
-                            <option value="NVIDIA GeForce GTX 10 Series (1050 / 1060 / 1080)">NVIDIA GTX 10 Series (الأسطورية)</option>
-                            <option value="NVIDIA GeForce GTX 16 Series (1650 / 1660 Super)" selected>NVIDIA GTX 16 Series (1650 / 1660)</option>
-                            <option value="NVIDIA GeForce RTX 20 Series (2060/2070/2080)">NVIDIA RTX 20 Series</option>
-                            <option value="NVIDIA GeForce RTX 30 Series (3060/3070/3090)">NVIDIA RTX 30 Series</option>
-                            <option value="NVIDIA GeForce RTX 40 Series (4060/4080/4090)">NVIDIA RTX 40 Series</option>
-                            <option value="NVIDIA GeForce RTX 50 Series (أحدث إصدار)">NVIDIA RTX 50 Series (الجيل الأحدث)</option>
-                        </optgroup>
-                        <optgroup label="AMD Radeon الحديثة & Intel Arc">
-                            <option value="AMD Radeon RX 400 / 500 / Vega Series">AMD Radeon RX (400 / 500 / Vega)</option>
-                            <option value="AMD Radeon RX 5000 / 6000 / 7000 Series">AMD Radeon RX (5000 إلى 7000)</option>
-                            <option value="Intel Iris Xe & Intel Arc A750 / A770">Intel Iris Xe & Arc Graphics</option>
-                        </optgroup>
-                    </select>
-                </div>
-
-                <div>
-                    <label>الرام (RAM):</label>
-                    <select id="ram">
-                        <option value="DDR1 / DDR2 (ذات سعات صغيرة)">DDR1 / DDR2 (تاريخي)</option>
-                        <option value="4 GB DDR3/DDR4">4 GB</option>
-                        <option value="8 GB DDR3/DDR4" selected>8 GB</option>
-                        <option value="16 GB DDR4/DDR5">16 GB</option>
-                        <option value="32 GB / 64 GB DDR4/DDR5">32 GB / 64 GB أو أعلى</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label>التخزين (Storage):</label>
-                    <select id="storage">
-                        <option value="IDE / HDD ميكانيكي قديم">IDE / HDD ميكانيكي قديم</option>
-                        <option value="SSD SATA سريع" selected>SSD SATA سريع</option>
-                        <option value="NVMe M.2 / PCIe 4.0 & 5.0">NVMe M.2 / PCIe 4.0 & 5.0 (أحدث وأسرع)</option>
-                    </select>
-                </div>
-            </div>
-        </section>
-
-        <!-- حلول سريعة -->
-        <section>
-            <h2 style="color: #fbbf24;">🛠️ حلول سريعة للمشاكل (استجابة فورية):</h2>
-            <div class="btn-grid">
-                <button type="button" class="fix-btn" onclick="quickFix('slow')">⚠️ بطء النظام والإقلاع</button>
-                <button type="button" class="fix-btn" onclick="quickFix('games')">🎮 تقطيع الألعاب والـ FPS</button>
-                <button type="button" class="fix-btn" onclick="quickFix('heat')">🔥 ارتفاع الحرارة والمراوح</button>
-                <button type="button" class="fix-btn" onclick="quickFix('net')">🌐 انقطاع أو بطء الإنترنت</button>
-            </div>
-        </section>
-
-        <!-- رفع صورة -->
-        <section>
-            <h2>📸 إرفاق صورة لقطة شاشة (Screenshot):</h2>
-            <label class="upload-box">
-                اضغط هنا لاختيار صورة الخطأ من جهازك
-                <input type="file" id="img-file" accept="image/*" style="display:none;" onchange="uploadImage(event)">
-            </label>
-            <p id="img-status" style="font-size: 11px; color: #4ade80; margin-top: 8px; text-align: center;"></p>
-        </section>
-
-        <!-- الشات المباشر مع روكي -->
-        <section>
-            <h2>🤖 الشات المباشر مع الروبوت روكي (Rocky AI):</h2>
-            <div class="chat-box" id="chat-box">
-                <div class="msg msg-bot">
-                    أهلاً يا مستخدم، ما هو اسمك وما هي مواصفاتك لنجد حلاً سريعاً الآن وفوراً!
-                </div>
-            </div>
-            <div class="chat-input-container">
-                <input type="text" id="user-msg" placeholder="اكتب ردك أو مشكلتك هنا..." onkeypress="if(event.key==='Enter') sendMsg()">
-                <button type="button" class="send-btn" onclick="sendMsg()">إرسال</button>
-            </div>
-        </section>
-    </main>
-
-    <footer>جميع الحقوق محفوظة © My PC 2026</footer>
-
-    <script>
-        let imgName = "";
-
-        const fixData = {
-            slow: "🤖 **روكي:** لحل مشكلة البطء: افحص قرص النظام (C) وتأكد من خلوه من الامتلاء، عطل برامج الإقلاع التلقائي من Task Manager، واستخدم هارد SSD.",
-            games: "🎮 **روكي:** لحل تقطيع الألعاب: قم بتحديث تعريف كارت الشاشة لآخر إصدار، قلل إعدادات الجرافيك والدقة داخل اللعبة لرفع الـ FPS.",
-            heat: "🔥 **روكي:** لحل ارتفاع الحرارة: نظف مروحة المعالج من الأتربة المتراكمة، وقم بتغيير المعجون الحراري (Thermal Paste).",
-            net: "🌐 **روكي:** لحل مشاكل الإنترنت: أعد تشغيل الراوتر وافصله لـ 30 ثانية، واكتب أمر (ipconfig /flushdns) في موجه الأوامر CMD."
-        };
-
-        function quickFix(key) {
-            addMsg('bot', fixData[key]);
-        }
-
-        function uploadImage(e) {
-            const file = e.target.files[0];
-            if(file) {
-                imgName = file.name;
-                document.getElementById('img-status').innerText = "تم رفع الصورة: " + file.name;
-                addMsg('bot', "📸 **روكي:** تم استلام الصورة (" + file.name + ") بنجاح! جاري فحص الخطأ وإيجاد الحل الفوري.");
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My PC | روكي AI لتشخيص مشاكل الكمبيوتر</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8'
             }
+          }
         }
+      }
+    };
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+    body {
+      font-family: 'Tajawal', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
 
-        function sendMsg() {
-            const input = document.getElementById('user-msg');
-            const txt = input.value.trim();
-            if(!txt) return;
+  <!-- شريط النطاق والمنصة -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 sticky top-0 z-20 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow">
+          <i class="fa-solid fa-desktop"></i>
+        </div>
+        <div>
+          <span class="font-extrabold text-base text-blue-600 dark:text-blue-400">My PC</span>
+          <span class="hidden sm:inline-block text-xs text-slate-500 dark:text-slate-400 mr-2">منصة تشخيص العتاد</span>
+        </div>
+      </div>
 
-            addMsg('user', txt);
-            input.value = "";
+      <!-- شريط عنوان mypc.com -->
+      <div class="flex-1 max-w-md mx-2">
+        <div class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full px-4 py-1.5 flex items-center justify-between text-xs sm:text-sm">
+          <div class="flex items-center gap-2 truncate">
+            <i class="fa-solid fa-lock text-emerald-500 text-xs"></i>
+            <span id="domainUrl" class="font-mono text-slate-700 dark:text-slate-200 truncate">https://mypc.com/ar/rocky</span>
+          </div>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-semibold">.com</span>
+        </div>
+      </div>
 
-            const cpu = document.getElementById('cpu').value;
-            const gpu = document.getElementById('gpu').value;
-            const ram = document.getElementById('ram').value;
-            const storage = document.getElementById('storage').value;
+      <!-- تبديل الثيم واللغة -->
+      <div class="flex items-center gap-2">
+        <button
+          id="themeToggle"
+          type="button"
+          title="تغيير الثيم"
+          class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs sm:text-sm font-medium flex items-center gap-2 transition"
+        >
+          <i id="themeIcon" class="fa-solid fa-sun text-amber-500"></i>
+          <span id="themeLabel">داكن</span>
+        </button>
 
-            setTimeout(() => {
-                let reply = "🤖 **روكي:** شكراً لتوضيحك! بناءً على اختيارك الأرشيفي [ المعالج: " + cpu + " | الكارت: " + gpu + " | الرام: " + ram + " | التخزين: " + storage + " ]، أنصحك بإعادة تشغيل الجهاز وفحص ملفات النظام عبر أمر (sfc /scannow) لضمان الحل الفوري.";
-                addMsg('bot', reply);
-            }, 300);
-        }
+        <select
+          id="langSelect"
+          aria-label="اختيار اللغة"
+          class="bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+          <option value="tr">Türkçe</option>
+        </select>
+      </div>
+    </div>
+  </header>
 
-        function addMsg(sender, text) {
-            const box = document.getElementById('chat-box');
-            const div = document.createElement('div');
-            div.className = "msg " + (sender === 'user' ? 'msg-user' : 'msg-bot');
-            div.innerText = text;
-            box.appendChild(div);
-            box.scrollTop = box.scrollHeight;
-        }
-    </script>
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-4 gap-5">
+
+    <!-- القائمة الجانبية: مواصفات الجهاز -->
+    <aside class="lg:col-span-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 mb-4">
+          <h2 class="font-bold text-base flex items-center gap-2">
+            <i class="fa-solid fa-microchip text-blue-500"></i>
+            مواصفات الجهاز
+          </h2>
+          <button
+            id="resetSpecsBtn"
+            type="button"
+            class="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+          >
+            استعادة
+          </button>
+        </div>
+
+        <div class="space-y-3 text-sm">
+          <div>
+            <label for="cpuInput" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">المعالج (CPU)</label>
+            <input id="cpuInput" type="text" value="Intel Core i3 (10th Gen)" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label for="gpuInput" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">كرت الشاشة (GPU)</label>
+            <input id="gpuInput" type="text" value="Intel HD 630" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label for="ramInput" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">الرام (RAM)</label>
+            <input id="ramInput" type="text" value="8 GB" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label for="storageInput" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">التخزين (Storage)</label>
+            <input id="storageInput" type="text" value="1 TB HDD (بدون SSD)" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label for="osInput" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">نظام التشغيل (OS)</label>
+            <input id="osInput" type="text" value="Windows 11 Pro" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+        يعتمد روكي على هذه المواصفات لتخصيص التشخيص والحلول المقترحة.
+      </div>
+    </aside>
+
+    <!-- نافذة الشات بوت روكي -->
+    <section class="lg:col-span-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm flex flex-col overflow-hidden h-[76vh]">
+
+      <!-- رأس الشات -->
+      <div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center text-lg shadow">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-bold text-base">روكي (Rocky)</h1>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">مساعد تشخيص مشاكل الكمبيوتر والقطع</p>
+          </div>
+        </div>
+
+        <button
+          id="clearChatBtn"
+          type="button"
+          class="text-xs px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition"
+        >
+          مسح المحادثة
+        </button>
+      </div>
+
+      <!-- أزرار تشخيص سريع -->
+      <div class="px-4 py-2.5 bg-slate-100/80 dark:bg-slate-800/30 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-2 text-xs">
+        <button type="button" data-preset="حرارة المعالج مرتفعة والجهاز يبطئ" class="preset-btn bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 px-3 py-1.5 rounded-full transition">
+          حرارة المعالج
+        </button>
+        <button type="button" data-preset="تظهر شاشة زرقاء BSOD بشكل متكرر" class="preset-btn bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 px-3 py-1.5 rounded-full transition">
+          شاشة زرقاء BSOD
+        </button>
+        <button type="button" data-preset="بطء عام في النظام واستهلاك عالٍ للقرص أو الرام" class="preset-btn bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 px-3 py-1.5 rounded-full transition">
+          بطء النظام والتخزين
+        </button>
+        <button type="button" data-preset="تشويش أو تقطيع في صورة كرت الشاشة" class="preset-btn bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 px-3 py-1.5 rounded-full transition">
+          مشكلة كرت الشاشة
+        </button>
+      </div>
+
+      <!-- منطقة الرسائل -->
+      <div id="chatBox" class="flex-1 p-4 overflow-y-auto space-y-4 custom-scrollbar">
+        <div class="flex items-start gap-3 max-w-2xl">
+          <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0 text-sm mt-0.5">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tr-none p-3.5 text-sm leading-relaxed">
+            أهلاً بك يا هادي! أنا <strong>روكي</strong>. صف لي مشكلة جهازك أو ارفع صورة للعطل وسأعطيك خطوات التشخيص والحل.
+          </div>
+        </div>
+      </div>
+
+      <!-- معاينة الصورة المرفقة -->
+      <div id="imagePreviewBox" class="hidden px-4 py-2 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex items-center gap-3">
+        <div class="relative">
+          <img id="imagePreview" src="" alt="معاينة الصورة" class="w-14 h-14 object-cover rounded-lg border border-blue-500" />
+          <button id="removeImageBtn" type="button" class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center">
+            ×
+          </button>
+        </div>
+        <span class="text-xs text-slate-600 dark:text-slate-300">الصورة جاهزة للإرفاق مع التشخيص</span>
+      </div>
+
+      <!-- شريط الإدخال -->
+      <form id="chatForm" class="p-3 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+        <label for="imageInput" title="إرفاق صورة" class="cursor-pointer p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <i class="fa-solid fa-paperclip"></i>
+          <input id="imageInput" type="file" accept="image/*" class="hidden" />
+        </label>
+
+        <input
+          id="messageInput"
+          type="text"
+          placeholder="اكتب مشكلتك هنا..."
+          class="flex-1 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+        />
+
+        <button
+          type="submit"
+          class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 transition shadow"
+        >
+          <span>إرسال</span>
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </button>
+      </form>
+
+    </section>
+  </main>
+
+  <script>
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const langSelect = document.getElementById('langSelect');
+    const domainUrl = document.getElementById('domainUrl');
+
+    // حفظ واستعادة الثيم
+    const savedTheme = localStorage.getItem('mypc_theme');
+    if (savedTheme === 'light') {
+      htmlEl.classList.remove('dark');
+    }
+
+    function syncThemeUI() {
+      const isDark = htmlEl.classList.contains('dark');
+      themeIcon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon text-slate-700';
+      themeLabel.textContent = isDark ? 'داكن' : 'أبيض';
+      localStorage.setItem('mypc_theme', isDark ? 'dark' : 'light');
+    }
+    syncThemeUI();
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      syncThemeUI();
+    });
+
+    // تحديث مسار النطاق حسب اللغة
+    langSelect.addEventListener('change', (e) => {
+      const lang = e.target.value;
+      htmlEl.lang = lang;
+      htmlEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      domainUrl.textContent = `https://mypc.com/${lang}/rocky`;
+    });
+
+    // استعادة المواصفات الافتراضية
+    const defaultSpecs = {
+      cpu: 'Intel Core i3 (10th Gen)',
+      gpu: 'Intel HD 630',
+      ram: '8 GB',
+      storage: '1 TB HDD (بدون SSD)',
+      os: 'Windows 11 Pro'
+    };
+
+    document.getElementById('resetSpecsBtn').addEventListener('click', () => {
+      document.getElementById('cpuInput').value = defaultSpecs.cpu;
+      document.getElementById('gpuInput').value = defaultSpecs.gpu;
+      document.getElementById('ramInput').value = defaultSpecs.ram;
+      document.getElementById('storageInput').value = defaultSpecs.storage;
+      document.getElementById('osInput').value = defaultSpecs.os;
+    });
+
+    // رفع الصور وإزالتها
+    let attachedImage = null;
+    const imageInput = document.getElementById('imageInput');
+    const imagePreviewBox = document.getElementById('imagePreviewBox');
+    const imagePreview = document.getElementById('imagePreview');
+
+    imageInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        attachedImage = ev.target.result;
+        imagePreview.src = attachedImage;
+        imagePreviewBox.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function clearImage() {
+      attachedImage = null;
+      imageInput.value = '';
+      imagePreview.src = '';
+      imagePreviewBox.classList.add('hidden');
+    }
+    document.getElementById('removeImageBtn').addEventListener('click', clearImage);
+
+    // المحادثة والردود
+    const chatBox = document.getElementById('chatBox');
+    const chatForm = document.getElementById('chatForm');
+    const messageInput = document.getElementById('messageInput');
+
+    document.getElementById('clearChatBtn').addEventListener('click', () => {
+      chatBox.innerHTML = `
+        <div class="flex items-start gap-3 max-w-2xl">
+          <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0 text-sm mt-0.5">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tr-none p-3.5 text-sm leading-relaxed">
+            تم مسح المحادثة. كيف يمكنني مساعدتك الآن يا هادي؟
+          </div>
+        </div>
+      `;
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        messageInput.value = btn.dataset.preset;
+        chatForm.dispatchEvent(new Event('submit'));
+      });
+    });
+
+    function buildDiagnosis(text, hasImage) {
+      const cpu = document.getElementById('cpuInput').value.trim() || 'غير محدد';
+      const gpu = document.getElementById('gpuInput').value.trim() || 'غير محدد';
+      const ram = document.getElementById('ramInput').value.trim() || 'غير محدد';
+      const storage = document.getElementById('storageInput').value.trim() || 'غير محدد';
+      const os = document.getElementById('osInput').value.trim() || 'غير محدد';
+
+      let tips = [];
+      if (text.includes('حرارة')) {
+        tips.push('تنظيف الغبار من المروحة والمشتت الحراري وتجديد المعجون الحراري.');
+        tips.push('مراقبة درجات الحرارة أثناء الضغط والتحقق من سرعة دوران المروحة.');
+      } else if (text.includes('زرقاء') || text.toLowerCase().includes('bsod')) {
+        tips.push(`فحص الرام (${ram}) والتأكد من تثبيتها جيداً أو تجربتها بشريحة واحدة.`);
+        tips.push(`التحقق من تعريفات النظام (${os}) وكرت الشاشة (${gpu}).`);
+      } else if (text.includes('بطء') || text.includes('تخزين')) {
+        tips.push(`الاعتماد على قرص (${storage}) مع (${os}) يسبب بطئاً ملحوظاً في الإقلاع وفتح التطبيقات؛ ترقية النظام إلى SSD تُحدث فرقاً كبيراً.`);
+        tips.push('تقليل البرامج التي تعمل عند بدء التشغيل وإغلاق التطبيقات الثقيلة في الخلفية.');
+      } else if (text.includes('كرت الشاشة') || text.includes('صورة')) {
+        tips.push(`التحقق من كابل العرض والمنفذ وتجربة إعادة تشغيل تعريف العرض (${gpu}).`);
+        tips.push('التأكد من استقرار درجات الحرارة وعدم وجود خلل في إعدادات الدقة أو التحديث.');
+      } else {
+        tips.push(`مراجعة استهلاك المعالج (${cpu}) والرام (${ram}) من مدير المهام.`);
+        tips.push('تحديث النظام والتعريفات وفحص سلامة قرص التخزين.');
+      }
+
+      if (hasImage) {
+        tips.unshift('تم استلام الصورة المرفقة؛ تأكد من وضوح رسالة الخطأ أو مكان العطل في الصورة لتحليل أدق.');
+      }
+
+      return `
+        <div class="space-y-2">
+          <div class="font-semibold text-blue-600 dark:text-blue-400">تشخيص روكي بناءً على مواصفاتك:</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">
+            CPU: ${cpu} | GPU: ${gpu} | RAM: ${ram} | Storage: ${storage} | OS: ${os}
+          </div>
+          <ul class="list-disc pr-5 space-y-1 text-sm">
+            ${tips.map((t) => `<li>${t}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = messageInput.value.trim();
+      const imgToSend = attachedImage;
+      if (!text && !imgToSend) return;
+
+      chatBox.insertAdjacentHTML('beforeend', `
+        <div class="flex justify-end">
+          <div class="bg-blue-600 text-white rounded-2xl rounded-tl-none p-3.5 text-sm max-w-xl shadow">
+            ${imgToSend ? `<img src="${imgToSend}" alt="مرفق" class="w-44 rounded-lg mb-2 border border-white/25" />` : ''}
+            ${text ? `<p>${text}</p>` : ''}
+          </div>
+        </div>
+      `);
+
+      messageInput.value = '';
+      clearImage();
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      const replyHtml = buildDiagnosis(text, Boolean(imgToSend));
+      setTimeout(() => {
+        chatBox.insertAdjacentHTML('beforeend', `
+          <div class="flex items-start gap-3 max-w-2xl">
+            <div class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0 text-sm mt-0.5">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <div class="bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tr-none p-3.5 text-sm leading-relaxed">
+              ${replyHtml}
+            </div>
+          </div>
+        `);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 450);
+    });
+  </script>
 </body>
 </html>
