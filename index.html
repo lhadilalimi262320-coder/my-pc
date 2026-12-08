@@ -1,15 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MyPC | Your Tech World</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#090911;color:white}
-header{background:#10101b;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292039}
+header{background:#10101b;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292039;position:sticky;top:0;z-index:20}
 .logo{font-size:27px;font-weight:bold;color:#a970ff;cursor:pointer}
 nav{display:flex;gap:20px;flex-wrap:wrap}
 nav button{background:none;border:0;color:white;cursor:pointer;font-size:14px}
@@ -30,29 +28,50 @@ h2{text-align:center;font-size:32px;margin-bottom:30px}
 .btn:hover{background:#7133d0}
 .page{display:none;min-height:85vh;padding:55px 8%}
 .page.active{display:block}
-.panel{max-width:700px;margin:25px auto;background:#151522;padding:28px;border:1px solid #392653;border-radius:15px}
+.panel{max-width:800px;margin:25px auto;background:#151522;padding:28px;border:1px solid #392653;border-radius:15px}
 label{display:block;color:#c49aff;margin:16px 0 8px}
 input,select,textarea{width:100%;padding:13px;background:#0c0b14;color:white;border:1px solid #39304c;border-radius:8px}
-.result{display:none;max-width:700px;margin:25px auto;padding:23px;background:#171522;border:1px solid #914cff;border-radius:12px;line-height:1.9}
-.result h3{color:#bd94ff}
+textarea{resize:vertical}
+.result{display:none;max-width:800px;margin:25px auto;padding:23px;background:#171522;border:1px solid #914cff;border-radius:12px;line-height:1.9}
+.result h3{color:#bd94ff;margin:12px 0}
 .result li{margin:8px 0 8px 20px}
-footer{text-align:center;padding:28px;background:#10101b;color:#999;border-top:1px solid #29243b}
+footer{text-align:center;padding:28px;background:#10101b;color:#999;border-top:1px solid #29243b;line-height:1.8}
 .back{background:#20172e;color:#c49aff;border:1px solid #7041a8;padding:12px 18px;border-radius:8px;cursor:pointer;margin-bottom:30px}
-.video-card{background:#151522;border:1px solid #29243b;border-radius:12px;padding:22px}
-.video-card h3{color:#c49aff;margin-bottom:12px}
-.video-card p{color:#aaa;font-size:14px}
+.video-card,.build-card,.game-card{background:#151522;border:1px solid #29243b;border-radius:12px;padding:22px;overflow:hidden}
+.video-card h3,.build-card h3,.game-card h3{color:#c49aff;margin:12px 0}
+.video-card p,.build-card p,.game-card p{color:#aaa;font-size:14px;line-height:1.6}
+.game-image{height:155px;margin:-22px -22px 18px;background-size:cover;background-position:center;border-radius:12px 12px 0 0}
+.spec-list{margin:15px 0 0;padding-left:20px;color:#ccc;line-height:1.9}
+.build-details{display:none;text-align:left;border-top:1px solid #39304c;margin-top:18px;padding-top:12px}
+.build-details.open{display:block}
+.tag{display:inline-block;background:#281a3b;color:#c49aff;border:1px solid #56377a;padding:5px 9px;border-radius:20px;font-size:12px;margin:4px}
+.small-note{color:#999;font-size:13px;line-height:1.6;text-align:center;margin:15px auto;max-width:750px}
+.chat-shell{max-width:850px;margin:25px auto;background:#11111c;border:1px solid #392653;border-radius:15px;overflow:hidden}
+.chat-head{padding:18px 22px;background:#191326;border-bottom:1px solid #392653}
+.chat-head h3{color:#c49aff}
+.chat-head p{color:#aaa;font-size:13px;margin-top:6px}
+.chat-messages{height:340px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:13px}
+.message{max-width:88%;padding:13px 15px;border-radius:12px;line-height:1.6;font-size:14px;white-space:pre-wrap}
+.message.ai{background:#1b1727;border:1px solid #4b3470;align-self:flex-start;color:#eee}
+.message.user{background:#4c2780;align-self:flex-end;color:white}
+.chat-compose{padding:16px;border-top:1px solid #30233f;display:flex;gap:10px;align-items:flex-end}
+.chat-compose textarea{min-height:52px;max-height:130px;flex:1}
+.chat-compose button{margin:0;white-space:nowrap}
+.status{font-size:12px;color:#b99ae8;margin-top:8px;min-height:18px}
 @media(max-width:650px){
- header{flex-direction:column;gap:18px}
+ header{flex-direction:column;gap:18px;padding:18px 5%}
  nav{justify-content:center;gap:12px}
  nav button{font-size:12px}
+ .hero{padding:75px 6%}
  .hero h1{font-size:38px}
  section,.page{padding:45px 5%}
+ .chat-compose{flex-direction:column;align-items:stretch}
+ .chat-compose button{width:100%}
+ .message{max-width:96%}
 }
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="logo" onclick="showPage('home')">MyPC.</div>
  <nav>
@@ -65,270 +84,212 @@ footer{text-align:center;padding:28px;background:#10101b;color:#999;border-top:1
  </nav>
 </header>
 
-<!-- HOME -->
 <div class="page active" id="home" style="padding:0">
  <div class="hero">
   <h1>Welcome to <span>MyPC</span></h1>
-  <p>Your ultimate destination for PC builds, gaming,
-  hardware, technology and tutorials.</p>
+  <p>Your ultimate destination for PC builds, gaming, hardware, technology and tutorials.</p>
   <button class="btn" onclick="showPage('builds')">Explore MyPC →</button>
  </div>
-
  <section>
   <h2>Explore Categories</h2>
   <div class="cards">
-
-   <div class="card">
-    <div class="icon">🖥️</div>
-    <h3>PC Builds</h3>
-    <p>Discover computer builds.</p>
-    <button class="btn" onclick="showPage('builds')">Explore</button>
-   </div>
-
-   <div class="card">
-    <div class="icon">🛒</div>
-    <h3>Store</h3>
-    <p>Explore PC parts and accessories.</p>
-    <button class="btn" onclick="showPage('store')">Explore</button>
-   </div>
-
-   <div class="card">
-    <div class="icon">🎮</div>
-    <h3>Gaming</h3>
-    <p>Discover games and requirements.</p>
-    <button class="btn" onclick="showPage('gaming')">Explore</button>
-   </div>
-
-   <div class="card">
-    <div class="icon">🔧</div>
-    <h3>Problems</h3>
-    <p>Diagnose your PC problems.</p>
-    <button class="btn" onclick="showPage('problems')">Open</button>
-   </div>
-
-   <div class="card">
-    <div class="icon">🎓</div>
-    <h3>Tutorials</h3>
-    <p>Learn how to build your PC.</p>
-    <button class="btn" onclick="showPage('tutorials')">Learn</button>
-   </div>
-
+   <div class="card"><div class="icon">🖥️</div><h3>PC Builds</h3><p>Explore ready-made PC configurations and their components.</p><button class="btn" onclick="showPage('builds')">Explore</button></div>
+   <div class="card"><div class="icon">🛒</div><h3>Store</h3><p>Explore PC parts and accessories.</p><button class="btn" onclick="showPage('store')">Explore</button></div>
+   <div class="card"><div class="icon">🎮</div><h3>Gaming</h3><p>Discover PC games, gameplay and gaming creators.</p><button class="btn" onclick="showPage('gaming')">Explore</button></div>
+   <div class="card"><div class="icon">🧠</div><h3>AI PC Assistant</h3><p>Describe a computer issue and get technical help.</p><button class="btn" onclick="showPage('problems')">Open AI</button></div>
+   <div class="card"><div class="icon">🎓</div><h3>Tutorials</h3><p>Learn how to build and upgrade your PC.</p><button class="btn" onclick="showPage('tutorials')">Learn</button></div>
   </div>
  </section>
 </div>
 
-<!-- PROBLEMS PAGE -->
-<div class="page" id="problems">
+<!-- PC BUILDS -->
+<div class="page" id="builds">
  <button class="back" onclick="showPage('home')">← Back to Home</button>
- <h2>🔧 PC Problems</h2>
- <p style="text-align:center;color:#aaa">Tell us about your computer.</p>
-
- <div class="panel">
-  <label>Processor (CPU)</label>
-  <input id="cpu" placeholder="Intel Core i3-10100">
-
-  <label>RAM</label>
-  <select id="ram">
-   <option value="">Select RAM</option>
-   <option>4 GB</option><option>8 GB</option>
-   <option>16 GB</option><option>32 GB</option>
-   <option>64 GB</option>
-  </select>
-
-  <label>Graphics Card (GPU)</label>
-  <input id="gpu" placeholder="GTX 1650">
-
-  <label>Storage</label>
-  <select id="storage">
-   <option>HDD</option><option>SSD</option><option>NVMe SSD</option>
-  </select>
-
-  <label>Operating System</label>
-  <select id="os">
-   <option>Windows 11</option><option>Windows 10</option>
-   <option>Linux</option>
-  </select>
-
-  <label>Select your problem</label>
-  <select id="issue">
-   <option value="">Choose problem</option>
-   <option value="slow">PC Slow</option>
-   <option value="fps">Low FPS</option>
-   <option value="heat">Overheating</option>
-   <option value="sound">No Sound</option>
-   <option value="internet">Internet</option>
-   <option value="display">Display</option>
-   <option value="startup">PC Won't Start</option>
-   <option value="crash">Blue Screen</option>
-  </select>
-
-  <label>Describe your problem</label>
-  <textarea id="details" rows="4" placeholder="Describe the problem..."></textarea>
-
-  <button class="btn" onclick="diagnose()">Diagnose My PC ⚡</button>
- </div>
- <div class="result" id="diagnosis">
-  <h3>MyPC Diagnosis</h3>
-  <div id="resultText"></div>
- </div>
+ <h2>🖥️ PC Builds</h2>
+ <p style="text-align:center;color:#aaa;margin:-12px 0 28px">Choose a build to see its suggested components.</p>
+ <div class="cards" id="buildList"></div>
+ <p class="small-note">These are example configurations, not live store prices. Check component compatibility, local availability and current prices before buying.</p>
 </div>
 
-<!-- TUTORIALS PAGE -->
+<!-- STORE -->
+<div class="page" id="store">
+ <button class="back" onclick="showPage('home')">← Back to Home</button>
+ <h2>🛒 MyPC Store</h2>
+ <p style="text-align:center;color:#aaa">PC parts and accessories. Store listings are coming soon!</p>
+</div>
+
+<!-- GAMING -->
+<div class="page" id="gaming">
+ <button class="back" onclick="showPage('home')">← Back to Home</button>
+ <h2>🎮 MyPC Gaming Zone</h2>
+ <p style="text-align:center;color:#aaa;margin:-12px 0 28px">Discover PC games, gameplay videos and gaming creators.</p>
+ <h2 style="font-size:24px;margin:20px 0">Featured PC Games</h2>
+ <div class="cards">
+  <div class="game-card"><div class="game-image" style="background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80')"></div><h3>Competitive Gaming</h3><p>Explore competitive PC gameplay, highlights and guides.</p><button class="btn" onclick="youtube('PC competitive gaming gameplay highlights')">Watch videos →</button></div>
+  <div class="game-card"><div class="game-image" style="background-image:url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=900&q=80')"></div><h3>PC Gaming Setups</h3><p>Discover gaming setups, hardware tours and desk inspiration.</p><button class="btn" onclick="youtube('PC gaming setup tour')">Explore setups →</button></div>
+  <div class="game-card"><div class="game-image" style="background-image:url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=900&q=80')"></div><h3>Gameplay & Walkthroughs</h3><p>Find walkthroughs, missions, tips and gameplay videos.</p><button class="btn" onclick="youtube('PC games gameplay walkthrough')">Watch gameplay →</button></div>
+ </div>
+ <h2 style="font-size:24px;margin:48px 0 20px">Find Gaming Creators</h2>
+ <div class="cards">
+  <div class="card"><div class="icon">▶️</div><h3>YouTube Gaming</h3><p>Find PC gaming creators, streamers and gameplay channels.</p><button class="btn" onclick="youtube('PC gaming content creators gameplay')">Discover creators</button></div>
+  <div class="card"><div class="icon">🎥</div><h3>Gaming Streams</h3><p>Find live PC gaming streams and creator highlights.</p><button class="btn" onclick="youtube('PC gaming live stream')">Find streams</button></div>
+  <div class="card"><div class="icon">🏆</div><h3>Esports</h3><p>Watch competitive matches, tournaments and pro plays.</p><button class="btn" onclick="youtube('PC esports tournament highlights')">Watch esports</button></div>
+ </div>
+ <p class="small-note">The buttons open YouTube search results, so you can choose the videos and creators you like. No creator is presented as an official partner of MyPC.</p>
+</div>
+
+<!-- AI PROBLEMS -->
+<div class="page" id="problems">
+ <button class="back" onclick="showPage('home')">← Back to Home</button>
+ <h2>🧠 MyPC AI Tech Assistant</h2>
+ <p style="text-align:center;color:#aaa">Explain the issue in your own words. The assistant can ask follow-up questions and use your PC specifications.</p>
+ <div class="panel">
+  <h3 style="color:#c49aff">Your PC specifications</h3>
+  <label>Processor (CPU)</label><input id="cpu" placeholder="Example: Intel Core i3-10100">
+  <label>RAM</label><select id="ram"><option value="">Select RAM</option><option>4 GB</option><option>8 GB</option><option>16 GB</option><option>32 GB</option><option>64 GB</option></select>
+  <label>Graphics Card (GPU)</label><input id="gpu" placeholder="Example: Intel UHD Graphics / GTX 1650">
+  <label>Storage</label><select id="storage"><option>HDD</option><option>SSD</option><option>NVMe SSD</option><option>HDD + SSD</option></select>
+  <label>Operating System</label><select id="os"><option>Windows 11</option><option>Windows 10</option><option>Linux</option><option>Other</option></select>
+  <button class="btn" onclick="saveSpecs()">Save PC specifications</button>
+  <p class="status" id="specStatus"></p>
+ </div>
+ <div class="chat-shell">
+  <div class="chat-head"><h3>MyPC AI · Technical Support</h3><p>Ask about crashes, low FPS, overheating, upgrades, drivers, sound, internet and more.</p></div>
+  <div class="chat-messages" id="chatMessages">
+   <div class="message ai">Hi! I'm the MyPC technical assistant. Tell me what is happening with your computer. I'll use your PC specifications and ask for more details when needed.</div>
+  </div>
+  <div class="chat-compose">
+   <textarea id="chatInput" rows="2" placeholder="Describe your PC problem..."></textarea>
+   <button class="btn" id="sendBtn" onclick="sendToAI()">Send ↗</button>
+  </div>
+  <p class="status" id="aiStatus" style="padding:0 16px 14px">AI connection: not configured yet.</p>
+ </div>
+ <p class="small-note">For a real AI assistant, MyPC must connect to an AI service through a secure backend. Do not put a private API key in this HTML file or publish it on GitHub.</p>
+</div>
+
+<!-- TUTORIALS -->
 <div class="page" id="tutorials">
  <button class="back" onclick="showPage('home')">← Back to Home</button>
  <h2>🎓 MyPC Academy</h2>
- <p style="text-align:center;color:#aaa;margin-bottom:25px">
-  Learn to build your own PC, step by step.
- </p>
-
+ <p style="text-align:center;color:#aaa;margin-bottom:25px">Learn to build your own PC, step by step.</p>
  <div class="panel">
   <h3>Find tutorials for your PC Case</h3>
   <label>Case Brand & Model</label>
   <input id="caseModel" placeholder="Example: Corsair 4000D Airflow">
   <button class="btn" onclick="findTutorials()">Find Tutorials 🔍</button>
  </div>
-
  <div class="cards" id="tutorialResults"></div>
-
  <h2 style="margin-top:55px">Popular Lessons</h2>
  <div class="cards">
-  <div class="card"><div class="icon">🧩</div><h3>Motherboard</h3><p>Motherboard installation.</p>
-  <button class="btn" onclick="youtube('motherboard installation PC build')">Watch</button></div>
-
-  <div class="card"><div class="icon">⚡</div><h3>Power Supply</h3><p>PSU installation.</p>
-  <button class="btn" onclick="youtube('PC power supply installation')">Watch</button></div>
-
-  <div class="card"><div class="icon">🎮</div><h3>Graphics Card</h3><p>GPU installation.</p>
-  <button class="btn" onclick="youtube('GPU installation tutorial')">Watch</button></div>
-
-  <div class="card"><div class="icon">🌈</div><h3>RGB Fans</h3><p>RGB fans installation.</p>
-  <button class="btn" onclick="youtube('RGB PC fans installation')">Watch</button></div>
+  <div class="card"><div class="icon">🧩</div><h3>Motherboard</h3><p>Motherboard installation.</p><button class="btn" onclick="youtube('motherboard installation PC build')">Watch</button></div>
+  <div class="card"><div class="icon">⚡</div><h3>Power Supply</h3><p>PSU installation.</p><button class="btn" onclick="youtube('PC power supply installation')">Watch</button></div>
+  <div class="card"><div class="icon">🎮</div><h3>Graphics Card</h3><p>GPU installation.</p><button class="btn" onclick="youtube('GPU installation tutorial')">Watch</button></div>
+  <div class="card"><div class="icon">🌈</div><h3>RGB Fans</h3><p>RGB fans installation.</p><button class="btn" onclick="youtube('RGB PC fans installation')">Watch</button></div>
  </div>
-</div>
-
-<!-- OTHER PAGES -->
-<div class="page" id="builds">
- <button class="back" onclick="showPage('home')">← Back to Home</button>
- <h2>🖥️ PC Builds</h2>
- <div class="cards">
-  <div class="card"><h3>Budget PC</h3><p>Affordable computer builds.</p></div>
-  <div class="card"><h3>Gaming PC</h3><p>Gaming configurations.</p></div>
-  <div class="card"><h3>Workstation</h3><p>Computers for productivity.</p></div>
- </div>
-</div>
-
-<div class="page" id="store">
- <button class="back" onclick="showPage('home')">← Back to Home</button>
- <h2>🛒 MyPC Store</h2>
- <p style="text-align:center;color:#aaa">PC parts and accessories. Coming soon!</p>
-</div>
-
-<div class="page" id="gaming">
- <button class="back" onclick="showPage('home')">← Back to Home</button>
- <h2>🎮 Gaming</h2>
- <p style="text-align:center;color:#aaa">Gaming guides and PC requirements. Coming soon!</p>
 </div>
 
 <div class="page" id="about">
  <button class="back" onclick="showPage('home')">← Back to Home</button>
- <h2>About MyPC</h2>
- <p style="text-align:center;color:#aaa">One place. Endless possibilities.</p>
+ <h2>About MyPC</h2><p style="text-align:center;color:#aaa">One place. Endless possibilities.</p>
 </div>
 
-<footer>© 2026 MyPC. All Rights Reserved.</footer>
+<footer>© 2026 MyPC — All Rights Reserved.<br><span style="color:#a970ff">Built for PC Enthusiasts.</span></footer>
 
 <script>
-function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- window.scrollTo(0,0);
- history.pushState({page:id},'',id==='home'?'#home':'#'+id);
+const builds = [
+ {name:"Budget PC",level:"Entry Level",desc:"A starter configuration for everyday use and lighter games.",parts:["CPU: Modern entry-level 4–6 core processor","GPU: Integrated graphics or entry-level dedicated GPU","RAM: 16 GB (2 × 8 GB recommended)","Storage: 500 GB SSD","PSU: Quality 450–550 W unit","Goal: School, browsing and light gaming"]},
+ {name:"1080p Gaming PC",level:"Gaming",desc:"A balanced starting point for smooth 1080p gaming.",parts:["CPU: Modern 6-core processor","GPU: Dedicated 1080p graphics card","RAM: 16 GB (2 × 8 GB)","Storage: 1 TB NVMe SSD","PSU: Quality 550–650 W unit, matched to GPU","Goal: 1080p gaming and streaming basics"]},
+ {name:"Creator Workstation",level:"Performance",desc:"Designed for editing, multitasking and demanding creative apps.",parts:["CPU: Modern 8-core or better processor","GPU: Dedicated GPU with suitable memory","RAM: 32 GB or more","Storage: 1 TB NVMe SSD + extra project storage","PSU: Quality unit sized for all components","Goal: Video editing, 3D work and heavy multitasking"]}
+];
+function renderBuilds(){
+ const host=document.getElementById('buildList');
+ host.innerHTML=builds.map((b,i)=>`<div class="build-card">
+  <span class="tag">${b.level}</span><h3>${b.name}</h3><p>${b.desc}</p>
+  <button class="btn" onclick="toggleBuild(${i})">View components ↓</button>
+  <div class="build-details" id="buildDetail${i}"><ul class="spec-list">${b.parts.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+ </div>`).join('');
 }
-
-window.onpopstate=function(){
+function toggleBuild(i){
+ const el=document.getElementById('buildDetail'+i);
+ el.classList.toggle('open');
+}
+function showPage(id,addHistory=true){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const target=document.getElementById(id);
+ if(!target)return;
+ target.classList.add('active');
+ window.scrollTo(0,0);
+ if(addHistory)history.pushState({page:id},'',id==='home'?'#home':'#'+id);
+}
+window.addEventListener('popstate',()=>{
  const id=location.hash.replace('#','')||'home';
- if(document.getElementById(id)) showPageWithoutHistory(id);
-};
-
-function showPageWithoutHistory(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- window.scrollTo(0,0);
-}
-
+ showPage(id,false);
+});
 function safe(s){
- return s.replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- })[c]);
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
-function diagnose(){
- const cpu=document.getElementById('cpu').value.trim();
- const ram=document.getElementById('ram').value;
- const gpu=document.getElementById('gpu').value.trim();
- const issue=document.getElementById('issue').value;
-
- if(!cpu||!ram||!gpu||!issue){
-  alert('Complete your PC specifications first!');
-  return;
- }
-
- const solutions={
- slow:['PC Performance','Check Task Manager for high resource usage.','Disable unnecessary startup apps.','Check available storage and scan for malware.'],
- fps:['Low FPS','Lower graphics settings.','Check which GPU the game uses.','Close background applications.','Check game requirements.'],
- heat:['Overheating','Check CPU and GPU temperatures.','Ensure ventilation openings are clear.','Check fan operation.','Seek a technician if overheating persists.'],
- sound:['Audio Problem','Check volume and output device.','Check cables.','Run Windows audio troubleshooter.'],
- internet:['Internet Problem','Restart your router.','Check other devices.','Check your network adapter.'],
- display:['Display Problem','Check monitor cables.','Select the correct input.','Check the graphics driver.'],
- startup:['Startup Problem','Check power connections.','Disconnect unnecessary USB devices.','Record error lights or messages and seek technical inspection.'],
- crash:['System Crashes','Record the error code.','Check recent driver changes.','Run Windows Memory Diagnostic.','Back up important files.']
- };
-
- const s=solutions[issue];
- document.getElementById('resultText').innerHTML=`
- <p><b>CPU:</b> ${safe(cpu)}</p>
- <p><b>RAM:</b> ${safe(ram)}</p>
- <p><b>GPU:</b> ${safe(gpu)}</p>
- <p><b>Storage:</b> ${safe(document.getElementById('storage').value)}</p>
- <p><b>OS:</b> ${safe(document.getElementById('os').value)}</p>
- <h3>${s[0]}</h3>
- <ol>${s.slice(1).map(x=>'<li>'+x+'</li>').join('')}</ol>
- <p>These are possible solutions, not guaranteed repairs.</p>
- <p><b>Description:</b> ${safe(document.getElementById('details').value)}</p>
- `;
- const box=document.getElementById('diagnosis');
- box.style.display='block';
- box.scrollIntoView({behavior:'smooth'});
-}
-
 function youtube(query){
- window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(query),'_blank');
+ window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(query),'_blank','noopener');
 }
-
 function findTutorials(){
  const model=document.getElementById('caseModel').value.trim();
  if(!model){alert('Enter your PC case model!');return;}
-
- const lessons=[
- 'Full PC Build Tutorial',
- 'Motherboard Installation',
- 'CPU Installation',
- 'RAM Installation',
- 'GPU Installation',
- 'Power Supply Installation',
- 'RGB Fans Installation',
- 'Cable Management'
- ];
-
- document.getElementById('tutorialResults').innerHTML=lessons.map(lesson=>`
- <div class="video-card">
-  <div style="font-size:32px">▶️</div>
-  <h3>${lesson}</h3>
-  <p>Videos for ${safe(model)}</p>
-  <button class="btn" onclick="youtube(${JSON.stringify(model+' '+lesson+' tutorial')})">Watch on YouTube →</button>
- </div>
- `).join('');
+ const lessons=['Full PC Build Tutorial','Motherboard Installation','CPU Installation','RAM Installation','GPU Installation','Power Supply Installation','RGB Fans Installation','Cable Management'];
+ document.getElementById('tutorialResults').innerHTML=lessons.map(lesson=>`<div class="video-card"><div style="font-size:32px">▶️</div><h3>${lesson}</h3><p>Videos for ${safe(model)}</p><button class="btn" onclick="youtube(${JSON.stringify(model+' '+lesson+' tutorial')})">Watch on YouTube →</button></div>`).join('');
 }
+let pcSpecs={};
+let conversation=[];
+function saveSpecs(){
+ pcSpecs={cpu:document.getElementById('cpu').value.trim(),ram:document.getElementById('ram').value,gpu:document.getElementById('gpu').value.trim(),storage:document.getElementById('storage').value,os:document.getElementById('os').value};
+ document.getElementById('specStatus').textContent='Specifications saved for this chat.';
+}
+function addMessage(text,role){
+ const box=document.getElementById('chatMessages');
+ const div=document.createElement('div');
+ div.className='message '+role;
+ div.textContent=text;
+ box.appendChild(div);
+ box.scrollTop=box.scrollHeight;
+}
+async function sendToAI(){
+ const input=document.getElementById('chatInput');
+ const message=input.value.trim();
+ if(!message)return;
+ if(!pcSpecs.cpu&&!pcSpecs.ram&&!pcSpecs.gpu)saveSpecs();
+ addMessage(message,'user');
+ input.value='';
+ conversation.push({role:'user',content:message});
+ const status=document.getElementById('aiStatus');
+ const btn=document.getElementById('sendBtn');
+ btn.disabled=true;btn.textContent='Thinking…';
+ status.textContent='Connecting to MyPC AI…';
+ try{
+  // Set this to your own secure backend endpoint when it is deployed.
+  const AI_ENDPOINT='/api/diagnose';
+  const response=await fetch(AI_ENDPOINT,{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({message,pcSpecs,conversation})
+  });
+  if(!response.ok)throw new Error('AI server returned '+response.status);
+  const data=await response.json();
+  const answer=data.reply||data.answer;
+  if(!answer)throw new Error('The AI server did not return a reply.');
+  addMessage(answer,'ai');
+  conversation.push({role:'assistant',content:answer});
+  status.textContent='Connected · MyPC AI replied.';
+ }catch(err){
+  const explanation='The AI service is not connected yet. This page is ready to send your question to a secure backend at /api/diagnose, but GitHub Pages alone cannot run the AI model. Once the backend is deployed and connected, this chat can generate contextual answers and follow-up questions instead of repeating fixed replies.';
+  addMessage(explanation,'ai');
+  status.textContent='AI connection unavailable · backend setup required.';
+ }finally{
+  btn.disabled=false;btn.textContent='Send ↗';
+ }
+}
+document.getElementById('chatInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendToAI();}
+});
+renderBuilds();
 </script>
 </body>
 </html>
