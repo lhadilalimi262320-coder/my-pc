@@ -7,82 +7,46 @@
 <title>MyPC | Your Tech World</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#090911;color:white}
-header{
- display:flex;justify-content:space-between;align-items:center;
- padding:20px 7%;background:#10101b;
- border-bottom:1px solid #292039;position:sticky;top:0;z-index:10
-}
-.logo{font-size:28px;font-weight:bold;color:#a970ff}
+header{background:#10101b;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292039}
+.logo{font-size:27px;font-weight:bold;color:#a970ff;cursor:pointer}
 nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:#ddd;text-decoration:none;font-size:14px}
-nav a:hover{color:#a970ff}
-.hero{
- padding:100px 8%;min-height:430px;
- background:linear-gradient(110deg,#130d27,#1c1035,#090911)
-}
-.hero h1{font-size:55px;margin-bottom:20px}
+nav button{background:none;border:0;color:white;cursor:pointer;font-size:14px}
+nav button:hover{color:#a970ff}
+.hero{padding:100px 8%;min-height:420px;background:linear-gradient(110deg,#130d27,#1c1035,#090911)}
+.hero h1{font-size:52px;margin-bottom:18px}
 .hero span{color:#a970ff}
-.hero p{color:#b8b5c7;line-height:1.7;max-width:550px}
-.btn{
- display:inline-block;padding:14px 23px;margin-top:22px;
- background:#914cff;color:white;text-decoration:none;
- border:0;border-radius:8px;cursor:pointer;font-weight:bold
-}
-.btn:hover{background:#7133d0}
-section{padding:65px 8%;scroll-margin-top:80px}
-h2{text-align:center;font-size:32px;margin-bottom:35px}
-.cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:22px
-}
-.card{
- background:#151522;border:1px solid #29243b;
- padding:28px 20px;border-radius:13px;text-align:center;
- transition:.3s
-}
-.card:hover{transform:translateY(-6px);border-color:#a970ff}
+.hero p{color:#bbb;line-height:1.7;max-width:550px}
+section{padding:60px 8%}
+h2{text-align:center;font-size:32px;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:#151522;border:1px solid #29243b;border-radius:13px;padding:28px 20px;text-align:center;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#a970ff;box-shadow:0 0 20px #914cff30}
 .card .icon{font-size:40px;margin-bottom:15px}
 .card h3{color:#c49aff;margin-bottom:12px}
 .card p{color:#aaa;line-height:1.6;font-size:14px}
-.panel{
- max-width:700px;margin:auto;background:#151522;
- padding:28px;border:1px solid #392653;border-radius:15px
-}
-label{display:block;color:#c49aff;margin:17px 0 8px}
-input,select,textarea{
- width:100%;padding:13px;background:#0c0b14;
- color:white;border:1px solid #39304c;border-radius:8px;
- outline:none
-}
-input:focus,select:focus,textarea:focus{border-color:#a970ff}
-button{font-size:15px}
-.result{
- display:none;background:#151522;border:1px solid #914cff;
- padding:23px;border-radius:12px;margin:25px auto;
- max-width:700px;line-height:1.9
-}
-.result h3{color:#bd94ff;margin-bottom:12px}
+.btn{display:inline-block;padding:13px 22px;margin-top:20px;background:#914cff;color:white;border:0;border-radius:8px;cursor:pointer;text-decoration:none;font-weight:bold}
+.btn:hover{background:#7133d0}
+.page{display:none;min-height:85vh;padding:55px 8%}
+.page.active{display:block}
+.panel{max-width:700px;margin:25px auto;background:#151522;padding:28px;border:1px solid #392653;border-radius:15px}
+label{display:block;color:#c49aff;margin:16px 0 8px}
+input,select,textarea{width:100%;padding:13px;background:#0c0b14;color:white;border:1px solid #39304c;border-radius:8px}
+.result{display:none;max-width:700px;margin:25px auto;padding:23px;background:#171522;border:1px solid #914cff;border-radius:12px;line-height:1.9}
+.result h3{color:#bd94ff}
 .result li{margin:8px 0 8px 20px}
-.video-card{
- background:#151522;border:1px solid #29243b;
- border-radius:12px;padding:20px
-}
-.video-card h3{color:#c49aff;margin-bottom:10px}
-.video-card a{color:#b98bff;text-decoration:none}
-.video-card p{color:#aaa;font-size:13px;line-height:1.6}
-footer{
- text-align:center;padding:30px;background:#10101b;
- border-top:1px solid #29243b;color:#999
-}
+footer{text-align:center;padding:28px;background:#10101b;color:#999;border-top:1px solid #29243b}
+.back{background:#20172e;color:#c49aff;border:1px solid #7041a8;padding:12px 18px;border-radius:8px;cursor:pointer;margin-bottom:30px}
+.video-card{background:#151522;border:1px solid #29243b;border-radius:12px;padding:22px}
+.video-card h3{color:#c49aff;margin-bottom:12px}
+.video-card p{color:#aaa;font-size:14px}
 @media(max-width:650px){
  header{flex-direction:column;gap:18px}
- nav{justify-content:center;gap:13px}
- nav a{font-size:12px}
- .hero h1{font-size:39px}
- section{padding:50px 5%}
+ nav{justify-content:center;gap:12px}
+ nav button{font-size:12px}
+ .hero h1{font-size:38px}
+ section,.page{padding:45px 5%}
 }
 </style>
 </head>
@@ -90,78 +54,78 @@ footer{
 <body>
 
 <header>
- <div class="logo">MyPC<span>.</span></div>
+ <div class="logo" onclick="showPage('home')">MyPC.</div>
  <nav>
-  <a href="#home">Home</a>
-  <a href="#categories">Categories</a>
-  <a href="#problems">Problems</a>
-  <a href="#tutorials">Tutorials</a>
-  <a href="#about">About</a>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('builds')">PC Builds</button>
+  <button onclick="showPage('store')">Store</button>
+  <button onclick="showPage('gaming')">Gaming</button>
+  <button onclick="showPage('problems')">Problems</button>
+  <button onclick="showPage('tutorials')">Tutorials</button>
  </nav>
 </header>
 
-<div class="hero" id="home">
- <h1>Welcome to <span>MyPC</span></h1>
- <p>Your ultimate destination for PC builds, gaming,
- hardware, technology and tutorials.</p>
- <a href="#categories" class="btn">Explore MyPC →</a>
+<!-- HOME -->
+<div class="page active" id="home" style="padding:0">
+ <div class="hero">
+  <h1>Welcome to <span>MyPC</span></h1>
+  <p>Your ultimate destination for PC builds, gaming,
+  hardware, technology and tutorials.</p>
+  <button class="btn" onclick="showPage('builds')">Explore MyPC →</button>
+ </div>
+
+ <section>
+  <h2>Explore Categories</h2>
+  <div class="cards">
+
+   <div class="card">
+    <div class="icon">🖥️</div>
+    <h3>PC Builds</h3>
+    <p>Discover computer builds.</p>
+    <button class="btn" onclick="showPage('builds')">Explore</button>
+   </div>
+
+   <div class="card">
+    <div class="icon">🛒</div>
+    <h3>Store</h3>
+    <p>Explore PC parts and accessories.</p>
+    <button class="btn" onclick="showPage('store')">Explore</button>
+   </div>
+
+   <div class="card">
+    <div class="icon">🎮</div>
+    <h3>Gaming</h3>
+    <p>Discover games and requirements.</p>
+    <button class="btn" onclick="showPage('gaming')">Explore</button>
+   </div>
+
+   <div class="card">
+    <div class="icon">🔧</div>
+    <h3>Problems</h3>
+    <p>Diagnose your PC problems.</p>
+    <button class="btn" onclick="showPage('problems')">Open</button>
+   </div>
+
+   <div class="card">
+    <div class="icon">🎓</div>
+    <h3>Tutorials</h3>
+    <p>Learn how to build your PC.</p>
+    <button class="btn" onclick="showPage('tutorials')">Learn</button>
+   </div>
+
+  </div>
+ </section>
 </div>
 
-<section id="categories">
- <h2>Explore Categories</h2>
- <div class="cards">
-
-  <div class="card">
-   <div class="icon">🖥️</div>
-   <h3>PC Builds</h3>
-   <p>Discover PC builds and hardware configurations.</p>
-  </div>
-
-  <div class="card">
-   <div class="icon">🛒</div>
-   <h3>Store</h3>
-   <p>Explore computer parts and accessories.</p>
-  </div>
-
-  <div class="card">
-   <div class="icon">🎮</div>
-   <h3>Gaming</h3>
-   <p>Discover games and PC requirements.</p>
-  </div>
-
-  <div class="card">
-   <div class="icon">🔧</div>
-   <h3>Problems</h3>
-   <p>Diagnose your PC and find possible solutions.</p>
-   <a href="#problems" class="btn">Open</a>
-  </div>
-
-  <div class="card">
-   <div class="icon">🎓</div>
-   <h3>Tutorials</h3>
-   <p>Learn how to build your own PC.</p>
-   <a href="#tutorials" class="btn">Learn More</a>
-  </div>
-
-  <div class="card">
-   <div class="icon">📰</div>
-   <h3>Tech News</h3>
-   <p>Discover the latest technology.</p>
-  </div>
-
- </div>
-</section>
-
-<!-- PROBLEMS -->
-
-<section id="problems">
+<!-- PROBLEMS PAGE -->
+<div class="page" id="problems">
+ <button class="back" onclick="showPage('home')">← Back to Home</button>
  <h2>🔧 PC Problems</h2>
+ <p style="text-align:center;color:#aaa">Tell us about your computer.</p>
 
  <div class="panel">
-  <h3>Tell us about your PC</h3>
-
   <label>Processor (CPU)</label>
-  <input id="cpu" placeholder="Example: Intel Core i3-10100">
+  <input id="cpu" placeholder="Intel Core i3-10100">
 
   <label>RAM</label>
   <select id="ram">
@@ -172,207 +136,199 @@ footer{
   </select>
 
   <label>Graphics Card (GPU)</label>
-  <input id="gpu" placeholder="Example: GTX 1650">
+  <input id="gpu" placeholder="GTX 1650">
 
   <label>Storage</label>
   <select id="storage">
-   <option>HDD</option><option>SSD</option>
-   <option>NVMe SSD</option><option>HDD + SSD</option>
+   <option>HDD</option><option>SSD</option><option>NVMe SSD</option>
   </select>
 
   <label>Operating System</label>
   <select id="os">
-   <option>Windows 11</option>
-   <option>Windows 10</option>
+   <option>Windows 11</option><option>Windows 10</option>
    <option>Linux</option>
-   <option>Other</option>
   </select>
 
-  <label>Your Problem</label>
+  <label>Select your problem</label>
   <select id="issue">
-   <option value="">Select a problem</option>
-   <option value="slow">PC is Slow</option>
+   <option value="">Choose problem</option>
+   <option value="slow">PC Slow</option>
    <option value="fps">Low FPS</option>
    <option value="heat">Overheating</option>
-   <option value="internet">Internet Problem</option>
    <option value="sound">No Sound</option>
-   <option value="display">Display Problem</option>
+   <option value="internet">Internet</option>
+   <option value="display">Display</option>
    <option value="startup">PC Won't Start</option>
-   <option value="crash">Blue Screen / Crashes</option>
+   <option value="crash">Blue Screen</option>
   </select>
 
-  <label>Describe the problem</label>
-  <textarea id="details" rows="4"
-   placeholder="Tell us exactly what happens..."></textarea>
+  <label>Describe your problem</label>
+  <textarea id="details" rows="4" placeholder="Describe the problem..."></textarea>
 
   <button class="btn" onclick="diagnose()">Diagnose My PC ⚡</button>
  </div>
-
  <div class="result" id="diagnosis">
   <h3>MyPC Diagnosis</h3>
   <div id="resultText"></div>
  </div>
-</section>
+</div>
 
-<!-- TUTORIALS -->
-
-<section id="tutorials">
+<!-- TUTORIALS PAGE -->
+<div class="page" id="tutorials">
+ <button class="back" onclick="showPage('home')">← Back to Home</button>
  <h2>🎓 MyPC Academy</h2>
-
- <p style="text-align:center;color:#aaa;margin-bottom:30px">
-  Find PC building tutorials made for your case.
+ <p style="text-align:center;color:#aaa;margin-bottom:25px">
+  Learn to build your own PC, step by step.
  </p>
 
  <div class="panel">
-  <h3>Find Tutorials For Your Case</h3>
-
+  <h3>Find tutorials for your PC Case</h3>
   <label>Case Brand & Model</label>
-  <input id="caseModel"
-   placeholder="Example: Corsair 4000D Airflow">
-
-  <button class="btn" onclick="findTutorials()">
-   Find My Tutorials 🔍
-  </button>
+  <input id="caseModel" placeholder="Example: Corsair 4000D Airflow">
+  <button class="btn" onclick="findTutorials()">Find Tutorials 🔍</button>
  </div>
 
- <div id="tutorialResults" class="cards" style="margin-top:30px"></div>
+ <div class="cards" id="tutorialResults"></div>
 
- <h2 style="margin-top:65px">Popular PC Building Lessons</h2>
-
+ <h2 style="margin-top:55px">Popular Lessons</h2>
  <div class="cards">
-  <div class="card"><div class="icon">🧩</div>
-   <h3>Motherboard</h3><p>Learn motherboard installation.</p>
-   <a href="https://www.youtube.com/results?search_query=motherboard+installation+PC+build" target="_blank" class="btn">Watch Videos</a>
-  </div>
+  <div class="card"><div class="icon">🧩</div><h3>Motherboard</h3><p>Motherboard installation.</p>
+  <button class="btn" onclick="youtube('motherboard installation PC build')">Watch</button></div>
 
-  <div class="card"><div class="icon">⚡</div>
-   <h3>Power Supply</h3><p>Learn PSU installation and connections.</p>
-   <a href="https://www.youtube.com/results?search_query=PC+power+supply+installation" target="_blank" class="btn">Watch Videos</a>
-  </div>
+  <div class="card"><div class="icon">⚡</div><h3>Power Supply</h3><p>PSU installation.</p>
+  <button class="btn" onclick="youtube('PC power supply installation')">Watch</button></div>
 
-  <div class="card"><div class="icon">🎮</div>
-   <h3>Graphics Card</h3><p>Learn how to install your GPU.</p>
-   <a href="https://www.youtube.com/results?search_query=GPU+installation+tutorial" target="_blank" class="btn">Watch Videos</a>
-  </div>
+  <div class="card"><div class="icon">🎮</div><h3>Graphics Card</h3><p>GPU installation.</p>
+  <button class="btn" onclick="youtube('GPU installation tutorial')">Watch</button></div>
 
-  <div class="card"><div class="icon">🌈</div>
-   <h3>RGB Fans</h3><p>Learn fan installation and lighting.</p>
-   <a href="https://www.youtube.com/results?search_query=RGB+PC+fans+installation" target="_blank" class="btn">Watch Videos</a>
-  </div>
+  <div class="card"><div class="icon">🌈</div><h3>RGB Fans</h3><p>RGB fans installation.</p>
+  <button class="btn" onclick="youtube('RGB PC fans installation')">Watch</button></div>
  </div>
-</section>
+</div>
 
-<section id="about">
+<!-- OTHER PAGES -->
+<div class="page" id="builds">
+ <button class="back" onclick="showPage('home')">← Back to Home</button>
+ <h2>🖥️ PC Builds</h2>
+ <div class="cards">
+  <div class="card"><h3>Budget PC</h3><p>Affordable computer builds.</p></div>
+  <div class="card"><h3>Gaming PC</h3><p>Gaming configurations.</p></div>
+  <div class="card"><h3>Workstation</h3><p>Computers for productivity.</p></div>
+ </div>
+</div>
+
+<div class="page" id="store">
+ <button class="back" onclick="showPage('home')">← Back to Home</button>
+ <h2>🛒 MyPC Store</h2>
+ <p style="text-align:center;color:#aaa">PC parts and accessories. Coming soon!</p>
+</div>
+
+<div class="page" id="gaming">
+ <button class="back" onclick="showPage('home')">← Back to Home</button>
+ <h2>🎮 Gaming</h2>
+ <p style="text-align:center;color:#aaa">Gaming guides and PC requirements. Coming soon!</p>
+</div>
+
+<div class="page" id="about">
+ <button class="back" onclick="showPage('home')">← Back to Home</button>
  <h2>About MyPC</h2>
- <p style="text-align:center;color:#aaa;line-height:1.8">
-  MyPC is a platform dedicated to everything related
-  to computers, gaming and technology.
-  <br>One place. Endless possibilities.
- </p>
-</section>
+ <p style="text-align:center;color:#aaa">One place. Endless possibilities.</p>
+</div>
 
-<footer>
- © 2026 MyPC. All Rights Reserved.
-</footer>
+<footer>© 2026 MyPC. All Rights Reserved.</footer>
 
 <script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+ history.pushState({page:id},'',id==='home'?'#home':'#'+id);
+}
 
-function safe(value) {
- return value.replace(/[&<>"']/g, c => ({
-  '&':'&amp;','<':'&lt;','>':'&gt;',
-  '"':'&quot;',"'":'&#39;'
+window.onpopstate=function(){
+ const id=location.hash.replace('#','')||'home';
+ if(document.getElementById(id)) showPageWithoutHistory(id);
+};
+
+function showPageWithoutHistory(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function safe(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  })[c]);
 }
 
-function diagnose() {
+function diagnose(){
  const cpu=document.getElementById('cpu').value.trim();
  const ram=document.getElementById('ram').value;
  const gpu=document.getElementById('gpu').value.trim();
  const issue=document.getElementById('issue').value;
 
  if(!cpu||!ram||!gpu||!issue){
-  alert('Please complete your PC specifications!');
+  alert('Complete your PC specifications first!');
   return;
  }
 
  const solutions={
- slow:['PC Performance','Check Task Manager for high CPU/RAM usage.',
- 'Disable unnecessary startup apps.','Check free disk space and scan for malware.'],
- fps:['Low FPS','Lower graphics settings in your game.',
- 'Check which GPU the game uses.','Close background applications.',
- 'Check the game system requirements.'],
- heat:['Overheating','Check temperatures using a monitoring tool.',
- 'Make sure air vents are clear.','Check that fans work correctly.',
- 'Seek technician help if overheating continues.'],
- internet:['Internet Problem','Restart your router.',
- 'Check other devices.','Check your network adapter.'],
- sound:['Audio Problem','Check volume and output device.',
- 'Check audio connections.','Run Windows audio troubleshooter.'],
- display:['Display Problem','Check monitor power and cables.',
- 'Select correct monitor input.','Check graphics driver.'],
- startup:['Startup Problem','Check power connections.',
- 'Disconnect unnecessary USB devices.',
- 'Record any error lights or messages and seek technical inspection.'],
- crash:['System Crashes','Record the blue screen error code.',
- 'Check recent driver changes.','Run Windows Memory Diagnostic.',
- 'Back up important files.']
+ slow:['PC Performance','Check Task Manager for high resource usage.','Disable unnecessary startup apps.','Check available storage and scan for malware.'],
+ fps:['Low FPS','Lower graphics settings.','Check which GPU the game uses.','Close background applications.','Check game requirements.'],
+ heat:['Overheating','Check CPU and GPU temperatures.','Ensure ventilation openings are clear.','Check fan operation.','Seek a technician if overheating persists.'],
+ sound:['Audio Problem','Check volume and output device.','Check cables.','Run Windows audio troubleshooter.'],
+ internet:['Internet Problem','Restart your router.','Check other devices.','Check your network adapter.'],
+ display:['Display Problem','Check monitor cables.','Select the correct input.','Check the graphics driver.'],
+ startup:['Startup Problem','Check power connections.','Disconnect unnecessary USB devices.','Record error lights or messages and seek technical inspection.'],
+ crash:['System Crashes','Record the error code.','Check recent driver changes.','Run Windows Memory Diagnostic.','Back up important files.']
  };
 
  const s=solutions[issue];
- const box=document.getElementById('diagnosis');
-
  document.getElementById('resultText').innerHTML=`
-  <p><b>CPU:</b> ${safe(cpu)}</p>
-  <p><b>RAM:</b> ${safe(ram)}</p>
-  <p><b>GPU:</b> ${safe(gpu)}</p>
-  <p><b>Problem:</b> ${s[0]}</p>
-  <h3>Suggested Solutions</h3>
-  <ol>${s.slice(1).map(x=>`<li>${x}</li>`).join('')}</ol>
-  <p>These are possible solutions, not guaranteed repairs.
-  Further diagnosis may be necessary.</p>
+ <p><b>CPU:</b> ${safe(cpu)}</p>
+ <p><b>RAM:</b> ${safe(ram)}</p>
+ <p><b>GPU:</b> ${safe(gpu)}</p>
+ <p><b>Storage:</b> ${safe(document.getElementById('storage').value)}</p>
+ <p><b>OS:</b> ${safe(document.getElementById('os').value)}</p>
+ <h3>${s[0]}</h3>
+ <ol>${s.slice(1).map(x=>'<li>'+x+'</li>').join('')}</ol>
+ <p>These are possible solutions, not guaranteed repairs.</p>
+ <p><b>Description:</b> ${safe(document.getElementById('details').value)}</p>
  `;
-
+ const box=document.getElementById('diagnosis');
  box.style.display='block';
  box.scrollIntoView({behavior:'smooth'});
 }
 
-function findTutorials(){
- const model=document.getElementById('caseModel').value.trim();
-
- if(!model){
-  alert('Please enter your PC case model!');
-  return;
- }
-
- const lessons=[
-  'Full PC Build Tutorial',
-  'Motherboard Installation',
-  'CPU Installation',
-  'RAM Installation',
-  'GPU Installation',
-  'Power Supply Installation',
-  'RGB Fans Installation',
-  'Cable Management'
- ];
-
- const results=document.getElementById('tutorialResults');
-
- results.innerHTML=lessons.map(lesson=>`
-  <div class="video-card">
-   <div style="font-size:32px;margin-bottom:12px">▶️</div>
-   <h3>${lesson}</h3>
-   <p>Search tutorials for ${safe(model)}.</p>
-   <a class="btn" target="_blank"
-   rel="noopener noreferrer"
-   href="https://www.youtube.com/results?search_query=${encodeURIComponent(model+' '+lesson)}">
-   Watch on YouTube →
-   </a>
-  </div>
- `).join('');
-
- results.scrollIntoView({behavior:'smooth'});
+function youtube(query){
+ window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(query),'_blank');
 }
 
+function findTutorials(){
+ const model=document.getElementById('caseModel').value.trim();
+ if(!model){alert('Enter your PC case model!');return;}
+
+ const lessons=[
+ 'Full PC Build Tutorial',
+ 'Motherboard Installation',
+ 'CPU Installation',
+ 'RAM Installation',
+ 'GPU Installation',
+ 'Power Supply Installation',
+ 'RGB Fans Installation',
+ 'Cable Management'
+ ];
+
+ document.getElementById('tutorialResults').innerHTML=lessons.map(lesson=>`
+ <div class="video-card">
+  <div style="font-size:32px">▶️</div>
+  <h3>${lesson}</h3>
+  <p>Videos for ${safe(model)}</p>
+  <button class="btn" onclick="youtube(${JSON.stringify(model+' '+lesson+' tutorial')})">Watch on YouTube →</button>
+ </div>
+ `).join('');
+}
 </script>
 </body>
 </html>
