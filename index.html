@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My PC | Rocky Hardware Brain</title>
+  <title>My PC | Rocky Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -12,48 +12,51 @@
   </script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap');
-    body.rtl-font { font-family: 'Tajawal', sans-serif; }
-    body.ltr-font { font-family: 'Inter', sans-serif; }
-    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.45);
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    body.rtl-ui { font-family: 'Cairo', sans-serif; }
+    body.ltr-ui { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .scroll-thin::-webkit-scrollbar { width: 6px; }
+    .scroll-thin::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
       border-radius: 9999px;
     }
   </style>
 </head>
-<body class="rtl-font bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+<body class="rtl-ui bg-zinc-100 dark:bg-[#090b10] text-zinc-900 dark:text-zinc-100 transition-colors duration-300 h-screen flex flex-col overflow-hidden">
 
-  <!-- Header & Domain Bar -->
-  <header class="bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 sticky top-0 z-20">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm">
-          <i class="fa-solid fa-microchip text-lg"></i>
-        </div>
-        <div>
-          <span class="font-extrabold text-base tracking-tight text-blue-600 dark:text-blue-400">My PC</span>
-          <span id="subBrandText" class="hidden sm:inline-block text-xs text-slate-500 dark:text-slate-400 mx-2">Rocky AI Engine</span>
+  <!-- شريط النطاق والتحكم العلوي -->
+  <header class="bg-white/90 dark:bg-[#111520]/90 backdrop-blur border-b border-zinc-200 dark:border-zinc-800/80 px-4 py-2.5 shrink-0">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-emerald-500 text-zinc-950 font-extrabold flex items-center justify-center text-sm">
+          <i class="fa-solid fa-bolt"></i>
+        </span>
+        <span class="font-extrabold text-base tracking-tight">My PC</span>
+      </div>
+
+      <!-- عنوان mypc.com -->
+      <div class="flex-1 max-w-sm mx-2">
+        <div class="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg px-3 py-1 flex items-center gap-2 text-xs font-mono">
+          <i class="fa-solid fa-shield-halved text-emerald-500"></i>
+          <span id="urlText" class="truncate">https://mypc.com/ar/rocky</span>
         </div>
       </div>
 
-      <!-- URL Address Bar -->
-      <div class="flex-1 max-w-md mx-1">
-        <div class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full px-4 py-1.5 flex items-center justify-between text-xs sm:text-sm">
-          <div class="flex items-center gap-2 truncate">
-            <i class="fa-solid fa-lock text-emerald-500 text-xs"></i>
-            <span id="domainUrl" class="font-mono text-slate-700 dark:text-slate-200 truncate">https://mypc.com/ar/rocky</span>
-          </div>
-          <span class="text-[11px] px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-semibold">.com</span>
-        </div>
-      </div>
-
-      <!-- Controls: Theme & Multilingual Selector -->
+      <!-- أزرار المواصفات، الثيم، واللغة -->
       <div class="flex items-center gap-2">
         <button
-          id="themeToggle"
+          id="toggleSpecsBar"
           type="button"
-          class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs sm:text-sm font-medium flex items-center gap-2 transition"
+          class="px-3 py-1.5 rounded-lg bg-zinc-200/80 dark:bg-zinc-800/80 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-xs font-semibold flex items-center gap-1.5 transition"
+        >
+          <i class="fa-solid fa-sliders text-emerald-500"></i>
+          <span id="specsBtnLabel">المواصفات</span>
+        </button>
+
+        <button
+          id="themeBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg bg-zinc-200/80 dark:bg-zinc-800/80 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-xs font-semibold flex items-center gap-1.5 transition"
         >
           <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
           <span id="themeLabel">داكن</span>
@@ -61,8 +64,8 @@
 
         <select
           id="langSelect"
-          aria-label="Language Selector"
-          class="bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-blue-500"
+          aria-label="Language"
+          class="bg-zinc-200/80 dark:bg-zinc-800/80 border border-zinc-300 dark:border-zinc-700 rounded-lg px-2 py-1.5 text-xs font-semibold outline-none"
         >
           <option value="ar">العربية</option>
           <option value="en">English</option>
@@ -76,529 +79,395 @@
         </select>
       </div>
     </div>
+
+    <!-- شريط المواصفات القابل للطي -->
+    <div id="specsDrawer" class="hidden max-w-5xl mx-auto mt-3 pt-3 border-t border-zinc-200 dark:border-zinc-800 grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+      <input id="specCpu" type="text" placeholder="CPU" class="bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 outline-none focus:border-emerald-500" />
+      <input id="specGpu" type="text" placeholder="GPU" class="bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 outline-none focus:border-emerald-500" />
+      <input id="specRam" type="text" placeholder="RAM" class="bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 outline-none focus:border-emerald-500" />
+      <input id="specStorage" type="text" placeholder="Storage" class="bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 outline-none focus:border-emerald-500" />
+      <input id="specOs" type="text" placeholder="OS" class="col-span-2 sm:col-span-1 bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-lg px-2.5 py-1.5 outline-none focus:border-emerald-500" />
+    </div>
   </header>
 
-  <!-- Layout Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-5">
+  <!-- مساحة المحادثة الواسعة -->
+  <main class="flex-1 overflow-y-auto scroll-thin px-4 py-6">
+    <div id="stream" class="max-w-4xl mx-auto space-y-5"></div>
+  </main>
 
-    <!-- Left Column: Specs Setup & Options -->
-    <aside class="lg:col-span-4 space-y-4">
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 mb-3">
-          <h2 id="specsTitle" class="font-bold text-sm sm:text-base flex items-center gap-2">
-            <i class="fa-solid fa-sliders text-blue-500"></i>
-            مواصفات النظام الحالي
-          </h2>
-          <button id="clearSpecsBtn" type="button" class="text-xs text-blue-600 dark:text-blue-400 hover:underline">
-            تفريغ
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 gap-2.5 text-sm">
-          <div>
-            <label id="lblCpu" for="cpuInput" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">المعالج (CPU)</label>
-            <input id="cpuInput" type="text" placeholder="مثال: Intel Core i3 10th / i5 / Ryzen 5" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" />
-          </div>
-          <div>
-            <label id="lblGpu" for="gpuInput" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">كرت الشاشة (GPU)</label>
-            <input id="gpuInput" type="text" placeholder="مثال: Intel HD 630 / GTX 1650 / RTX" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" />
-          </div>
-          <div>
-            <label id="lblRam" for="ramInput" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">الذاكرة (RAM)</label>
-            <input id="ramInput" type="text" placeholder="مثال: 8 GB DDR4 / 16 GB" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" />
-          </div>
-          <div>
-            <label id="lblStorage" for="storageInput" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">التخزين (Storage)</label>
-            <input id="storageInput" type="text" placeholder="مثال: 1TB HDD / NVMe SSD" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" />
-          </div>
-          <div>
-            <label id="lblOs" for="osInput" class="block text-xs text-slate-500 dark:text-slate-400 mb-1">نظام التشغيل (OS)</label>
-            <input id="osInput" type="text" placeholder="مثال: Windows 11 Pro / Win 10" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" />
-          </div>
-        </div>
+  <!-- منطقة الإدخال السفلية العائمة -->
+  <footer class="bg-white/95 dark:bg-[#111520]/95 backdrop-blur border-t border-zinc-200 dark:border-zinc-800/80 px-4 py-3 shrink-0">
+    <div class="max-w-4xl mx-auto space-y-2">
+      <div id="previewBar" class="hidden items-center gap-3 text-xs bg-zinc-100 dark:bg-zinc-900 p-2 rounded-xl border border-zinc-200 dark:border-zinc-800">
+        <img id="previewImg" src="" alt="Preview" class="w-11 h-11 rounded-lg object-cover" />
+        <span id="previewNote" class="flex-1 text-zinc-600 dark:text-zinc-300">تم إرفاق صورة</span>
+        <button id="clearImgBtn" type="button" class="px-2 py-1 rounded bg-rose-500/15 text-rose-500 font-semibold">إزالة</button>
       </div>
 
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-        <h3 id="optionsBoxTitle" class="font-bold text-sm mb-3 flex items-center gap-2">
-          <i class="fa-solid fa-brain text-indigo-500"></i>
-          المسارات التقنية الجاهزة
-        </h3>
-        <div id="sidebarOptions" class="grid grid-cols-1 gap-2 text-xs sm:text-sm"></div>
-      </div>
-    </aside>
-
-    <!-- Main Chat Workspace -->
-    <section class="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm flex flex-col overflow-hidden h-[78vh]">
-
-      <!-- Chat Topbar -->
-      <div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-base shadow">
-            <i class="fa-solid fa-microchip"></i>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 id="botTitle" class="font-bold text-base">Rocky Engine</h1>
-              <span id="modeBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 font-medium">مخ تقني متكامل</span>
-            </div>
-            <p id="botSubtitle" class="text-xs text-slate-500 dark:text-slate-400">تحليل هندسي منطقي لكافة القطع والأنظمة والأخطاء</p>
-          </div>
-        </div>
-
-        <button
-          id="resetChatBtn"
-          type="button"
-          class="text-xs px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition font-medium"
-        >
-          إعادة ضبط
-        </button>
-      </div>
-
-      <!-- Messages Flow -->
-      <div id="chatBox" class="flex-1 p-4 overflow-y-auto space-y-4 custom-scrollbar"></div>
-
-      <!-- Attachment Preview -->
-      <div id="imagePreviewBox" class="hidden px-4 py-2 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex items-center gap-3">
-        <div class="relative">
-          <img id="imagePreview" src="" alt="Preview" class="w-14 h-14 object-cover rounded-lg border border-blue-500" />
-          <button id="removeImageBtn" type="button" class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center">×</button>
-        </div>
-        <span id="imgReadyText" class="text-xs text-slate-600 dark:text-slate-300">الصورة مرفقة وجاهزة للتحليل البصري</span>
-      </div>
-
-      <!-- Input Form -->
-      <form id="chatForm" class="p-3 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
-        <label for="imageInput" id="attachLabel" class="cursor-pointer p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-          <i class="fa-solid fa-paperclip"></i>
-          <input id="imageInput" type="file" accept="image/*" class="hidden" />
+      <form id="promptForm" class="flex items-center gap-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700/90 rounded-2xl p-1.5 focus-within:border-emerald-500 transition">
+        <label for="fileInput" class="cursor-pointer w-10 h-10 rounded-xl hover:bg-zinc-200 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400 transition">
+          <i class="fa-solid fa-image"></i>
+          <input id="fileInput" type="file" accept="image/*" class="hidden" />
         </label>
 
         <input
-          id="messageInput"
+          id="promptInput"
           type="text"
           autocomplete="off"
-          placeholder="اكتب العطل أو المشكلة بأي لغة..."
-          class="flex-1 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="اكتب المشكلة بأي لغة..."
+          class="flex-1 bg-transparent px-2 py-2 text-sm outline-none"
         />
 
         <button
-          id="sendBtn"
-          type="submit"
-          class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 transition shadow-sm"
+          id="newSessionBtn"
+          type="button"
+          title="محادثة جديدة"
+          class="w-10 h-10 rounded-xl hover:bg-zinc-200 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400 transition"
         >
-          <span id="sendBtnText">إرسال</span>
-          <i class="fa-solid fa-paper-plane text-xs"></i>
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+
+        <button
+          id="submitBtn"
+          type="submit"
+          class="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 transition"
+        >
+          <span id="submitLabel">تحليل</span>
+          <i class="fa-solid fa-arrow-up text-xs"></i>
         </button>
       </form>
-    </section>
-  </main>
+    </div>
+  </footer>
 
   <script>
-    const RTL_LANGS = new Set(['ar', 'fa', 'ur', 'he']);
+    const RTL = new Set(['ar', 'fa', 'ur', 'he']);
 
-    // Technical Knowledge Core Engine
-    class TechnicalBrain {
-      static diagnose(query, specs, lang, hasImage) {
-        const text = query.toLowerCase();
-        const isAr = (lang === 'ar' || /[\u0600-\u06FF]/.test(query));
-        
-        // Spec details
-        const cpu = specs.cpu || 'Intel / AMD';
-        const gpu = specs.gpu || 'GPU';
-        const ram = specs.ram || 'RAM';
-        const storage = specs.storage || 'Storage Drive';
-        const os = specs.os || 'OS';
-
-        // Categorize Symptom
-        const isThermal = /حرار|سخون|مروحه|مراوح|temp|heat|thermal|fan|thermal paste|sıcak|ısı|chauff/i.test(text);
-        const isStorageSlow = /بطي|يعلق|تخزين|hdd|ssd|disk 100|slow|lag|freeze|stutter|yavaş|donuyor|lent/i.test(text);
-        const isBsod = /زرقا|bsod|يطفي|اعاده|توقف|restart|crash|blue screen|kernel|mavi ekran|écran bleu/i.test(text);
-        const isGpuIssue = /شاش|عرض|الوان|خطوط|تعريف|gpu|driver|artifact|display|flicker|ekran|affichage/i.test(text);
-        const isPowerPsu = /باور|طاقة|كهرباء|power|psu|watt|shut down|blackout/i.test(text);
-
-        let title = "";
-        let analysis = "";
-        let steps = [];
-        let nextOptions = [];
-
-        if (isAr) {
-          if (isThermal) {
-            title = "تحليل الأداء الحراري والتبريد (Thermal Diagnosis)";
-            analysis = `ارتفاع درجات الحرارة يؤدي حتماً إلى الخنق الحراري (Thermal Throttling) لتقليل ترددات المعالج (${cpu}) أو كرت الشاشة (${gpu}) لحمايتها من التلف.`;
-            steps = [
-              "فحص درجات الحرارة في الخمول مقابل الضغط باستخدام أدوات مثل HWMonitor أو HWInfo.",
-              "التحقق من سلامة وتدفق الهواء (Airflow) داخل صندوق الكمبيوتر ونظافة المشتت الحراري من الغبار.",
-              "استبدال المعجون الحراري (Thermal Paste) بآخر ذو جودة عالية في حال مرور أكثر من 12-18 شهراً.",
-              "التأكد من إحكام تثبيت مروحة المشتت وعدم وجود كسر في الكليبسات أو الخوابير."
-            ];
-            nextOptions = ["الحرارة مرتفعة في الخمول", "الحرارة ترتفع أثناء الألعاب فقط", "كيف أقيس درجات الحرارة بدقة؟"];
-          } else if (isStorageSlow) {
-            title = "فحص الاختناق والتخزين (Storage & I/O Bottleneck)";
-            analysis = `يعود بطء النظام واستجابة التطبيقات غالباً لبطء وحدة التخزين (${storage}) خاصة عند تشغيل نظام مدروس مثل (${os}) على HDD تقليدي، أو عند امتلاء الرام (${ram}) والاعتماد على Paging File.`;
-            steps = [
-              "فتح مدير المهام (Task Manager) ومراقبة عمود Disk وعمود Memory لتحديد أي منهما يصل إلى 100%.",
-              "ترقية وحدة تثبيت النظام إلى وحدة SSD (سواء SATA أو NVMe) تمنح قفزة أداء تتجاوز 5 أضعاف في استجابة النظام.",
-              "إيقاف التطبيقات الخفية المسجلة في قائمة Start-up وتنظيف الملفات المؤقتة.",
-              "التحقق من صحة القرص عبر فحص S.M.A.R.T باستخدام CrystalDiskInfo."
-            ];
-            nextOptions = ["استهلاك Disk يظهر 100%", "استهلاك RAM يصل الحد الأقصى", "ما الفرق بين SSD و HDD للنظام؟"];
-          } else if (isBsod) {
-            title = "تحليل عدم الاستقرار والشاشات الزرقاء (BSOD & System Instability)";
-            analysis = `تعطل النظام المفاجئ أو الشاشة الزرقاء يرجع عادة لتعارض في التعاريف (Kernel Drivers)، أو عدم استقرار فلطية الذاكرة (${ram})، أو تلف في ملفات النظام تحت (${os}).`;
-            steps = [
-              "تدوين رمز الخطأ الصريح (Stop Code) مثل MEMORY_MANAGEMENT أو SYSTEM_SERVICE_EXCEPTION.",
-              "اختبار شرائح الرام بشكل فردي أو استخدام أداة Windows Memory Diagnostic لتحديد التالف منها.",
-              "فحص سلامة ملفات النظام عبر تشغيل الأمر sfc /scannow في موجه الأوامر كـ Administrator.",
-              "إعادة تثبيت أو استرجاع التعريفات الأخيرة لكرت الشاشة (${gpu}) والمعالج."
-            ];
-            nextOptions = ["عندي رمز خطأ محدد للشاشة الزرقاء", "الجهاز يعيد التشغيل بدون شاشة زرقاء", "كيف أختبر الرام؟"];
-          } else if (isGpuIssue) {
-            title = "تشخيص معالجة العرض وكرت الشاشة (GPU & Display Pipeline)";
-            analysis = `مشاكل التشويش، ظهور خطوط غريبة (Artifacts)، أو انقطاع الإشارة ترتبط بكابل التوصيل، أو تعريفات كرت الشاشة (${gpu})، أو الإجهاد المادي لشريحة VRAM.`;
-            steps = [
-              "استبدال كابل العرض (HDMI / DisplayPort) والتأكد من المنفذ المستعمل في الشاشة وكرت الشاشة.",
-              "حذف التعريف الحالي بالكامل باستخدام أداة DDU (Display Driver Uninstaller) ثم تثبيت أحدث إصدار مستقر.",
-              "مراقبة درجات حرارة كرت الشاشة والـ VRAM أثناء تشغيل الاختبارات.",
-              "في حال ظهور التشويش داخل شاشة BIOS قبل دخول الويندوز، فالمشكلة مادية من الكارت أو الرام الرسومية."
-            ];
-            nextOptions = ["التشويش يظهر داخل شاشة الإقلاع BIOS", "الشاشة تسود وتفصل الإشارة فجأة", "كيف أستخدم أداة DDU؟"];
-          } else if (isPowerPsu) {
-            title = "تشخيص التغذية والكهرباء (Power Supply & PSU Integrity)";
-            analysis = `الانطفاء المفاجئ للجهاز تحت الضغط يعود عادة لعدم قدرة مزود الطاقة (PSU) على توفير الطاقة الكافية، أو تفعيل حماية OCP/OVP في المزود.`;
-            steps = [
-              "التأكد من قوة مزود الطاقة (Wattage) ومدى كفايته لمتطلبات المعالج (${cpu}) وكرت الشاشة (${gpu}).",
-              "فحص كابلات التغذية 24-pin و 8-pin CPU وتوصيلات الكارت وتأكيد إحكام إدخالها.",
-              "ملاحظة ما إذا كان الانطفاء يحدث فور البدء بتشغيل لعبة ثقيلة أو اختبار ضغط (Stress Test)."
-            ];
-            nextOptions = ["الجهاز يطفي فوراً عند فتح لعبة", "تفوح رائحة سخونة من مزود الطاقة", "كيف أحسب احتياج جهازي من الـ Watt؟"];
-          } else {
-            title = "تحليل الهندسة التقنية العامة (General Hardware & System Diagnosis)";
-            analysis = `عزل المشكلة يتطلب خطوات قياسية لتحديد ما إذا كان الخلل مادياً (Hardware) أم برمجياً (Software).`;
-            steps = [
-              `مراجعة أداء مكونات الجهاز المعرفة (${cpu} - ${gpu} - ${ram} - ${storage}).`,
-              "مراقبة سجل الأخطاء من خلال أداة Event Viewer داخل نظام Windows.",
-              "التأكد من تحديث BIOS اللوحة الأم وتحديثات النظام المستقرة."
-            ];
-            nextOptions = ["الجهاز بطيء في الاستجابة", "تظهر شاشة زرقاء", "ارتفاع في الحرارة"];
-          }
-
-          if (hasImage) {
-            steps.unshift("تم استلام الصورة المرفقة، وسيتم ربط المعاينة البصرية بالتحليل الهندسي أعلاه.");
-          }
-
-          return {
-            html: `
-              <div class="space-y-3">
-                <h4 class="font-bold text-blue-600 dark:text-blue-400 text-sm border-b border-slate-200 dark:border-slate-700 pb-1">${title}</h4>
-                <p class="text-xs sm:text-sm leading-relaxed">${analysis}</p>
-                <div class="bg-slate-200/50 dark:bg-slate-900/60 p-2.5 rounded-xl text-xs space-y-1">
-                  <div class="font-semibold text-slate-700 dark:text-slate-300">البيانات الفنية المعالجة:</div>
-                  <div class="text-slate-500 dark:text-slate-400">${cpu} | ${gpu} | ${ram} | ${storage} | ${os}</div>
-                </div>
-                <div class="font-semibold text-xs text-indigo-600 dark:text-indigo-400">خطوات الحل المنطقي والهندسي:</div>
-                <ol class="list-decimal pr-5 space-y-1.5 text-xs sm:text-sm">
-                  ${steps.map(s => `<li>${s}</li>`).join('')}
-                </ol>
-              </div>
-            `,
-            choices: nextOptions
-          };
-        } else {
-          // English & Other Languages System Response
-          title = "Technical System Analysis & Troubleshooting";
-          analysis = `To resolve issues regarding "${query}" systematically, we must isolate potential software conflicts from physical hardware degradation.`;
-          steps = [
-            `Analyze current specs footprint: CPU (${cpu}), GPU (${gpu}), RAM (${ram}), Storage (${storage}).`,
-            "Check Windows Event Viewer or system logs for critical error IDs.",
-            "Run stress tests to verify component thermal stability and power draw."
-          ];
-          nextOptions = ["High System Temperatures", "Slow OS Response & Disk Bottleneck", "BSOD / Random Restarts"];
-
-          return {
-            html: `
-              <div class="space-y-3">
-                <h4 class="font-bold text-blue-500 text-sm border-b border-slate-200 dark:border-slate-700 pb-1">${title}</h4>
-                <p class="text-xs sm:text-sm leading-relaxed">${analysis}</p>
-                <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm">
-                  ${steps.map(s => `<li>${s}</li>`).join('')}
-                </ol>
-              </div>
-            `,
-            choices: nextOptions
-          };
-        }
-      }
-    }
-
-    const UI_STRINGS = {
+    const TEXTS = {
       ar: {
-        subBrand: 'Rocky AI Engine',
+        specsBtn: 'المواصفات',
         dark: 'داكن',
         light: 'أبيض',
-        specsTitle: 'مواصفات النظام الحالي',
-        clear: 'تفريغ',
-        cpu: 'المعالج (CPU)',
-        gpu: 'كرت الشاشة (GPU)',
-        ram: 'الذاكرة (RAM)',
-        storage: 'التخزين (Storage)',
-        os: 'نظام التشغيل (OS)',
-        optionsBoxTitle: 'المسارات التقنية الجاهزة',
-        modeBadge: 'مخ تقني متكامل',
-        botSubtitle: 'تحليل هندسي منطقي لكافة القطع والأنظمة والأخطاء',
-        resetChat: 'إعادة ضبط',
-        placeholder: 'اكتب العطل أو المشكلة بأي لغة...',
-        send: 'إرسال',
-        imgReady: 'الصورة مرفقة وجاهزة للتحليل البصري',
-        greeting: 'السلام عليكم. مرحباً بك في المحرك التقني لـ My PC. يمكنك وصف أي مشكلة تقنية أو اختيار أحد المسارات الهندسية التالية:',
-        quickOptions: [
-          'بطء النظام واستجابة التخزين HDD/SSD',
-          'ارتفاع الحرارة وخنق المعالج والتبريد',
-          'الشاشات الزرقاء BSOD وأعطال الذاكرة',
-          'مشاكل عرض كرت الشاشة والتعريفات',
-          'مشاكل إمداد الطاقة والباور سبلاي PSU'
-        ]
+        placeholder: 'اكتب المشكلة بأي لغة...',
+        submit: 'تحليل',
+        previewNote: 'الصورة جاهزة للتحليل',
+        remove: 'إزالة',
+        cpuPh: 'المعالج (CPU)',
+        gpuPh: 'كرت الشاشة (GPU)',
+        ramPh: 'الرام (RAM)',
+        storagePh: 'التخزين',
+        osPh: 'نظام التشغيل',
+        hello: 'السلام عليكم. اكتب المشكلة التقنية التي تواجهها بأي لغة أو اختر من الخيارات التالية لبدء التحليل المنطقي:',
+        starters: [
+          'بطء وتعليق مستمر في النظام أو الألعاب',
+          'ارتفاع حرارة الجهاز أو صوت المراوح',
+          'شاشة زرقاء أو إطفاء وإعادة تشغيل فجائية',
+          'تشويش في العرض أو مشكلة تعريف كرت الشاشة'
+        ],
+        thinking: ['قراءة الأعراض وفصل العتاد عن النظام', 'ربط البيانات بمواصفات الجهاز', 'بناء خطوات الحل والخيارات']
       },
       en: {
-        subBrand: 'Rocky AI Engine',
+        specsBtn: 'Specs',
         dark: 'Dark',
         light: 'Light',
-        specsTitle: 'Current System Specs',
-        clear: 'Clear',
-        cpu: 'Processor (CPU)',
-        gpu: 'Graphics (GPU)',
-        ram: 'Memory (RAM)',
-        storage: 'Storage',
-        os: 'Operating System (OS)',
-        optionsBoxTitle: 'Hardware Diagnostic Paths',
-        modeBadge: 'Full Hardware Engine',
-        botSubtitle: 'Structured engineering analysis for hardware & OS',
-        resetChat: 'Reset',
         placeholder: 'Describe your issue in any language...',
-        send: 'Send',
-        imgReady: 'Image attached and ready for analysis',
-        greeting: 'Assalamu Alaikum. Welcome to My PC Engine. Describe any technical issue or select a diagnostic path below:',
-        quickOptions: [
-          'Slow OS & Storage (HDD/SSD) Bottlenecks',
-          'High Temperatures & Thermal Throttling',
-          'Blue Screen (BSOD) & RAM Instability',
-          'GPU Display Artifacts & Driver Crashes',
-          'Power Supply (PSU) & Sudden Shut Down'
-        ]
+        submit: 'Analyze',
+        previewNote: 'Image ready for analysis',
+        remove: 'Remove',
+        cpuPh: 'CPU',
+        gpuPh: 'GPU',
+        ramPh: 'RAM',
+        storagePh: 'Storage',
+        osPh: 'OS',
+        hello: 'Assalamu Alaikum. Describe your technical issue in any language or pick a starting option below:',
+        starters: [
+          'Ongoing lag, freezes, or slow performance',
+          'High temperatures or loud fan behavior',
+          'Blue screen (BSOD) or sudden power loss/reboots',
+          'Display glitches or graphics driver issues'
+        ],
+        thinking: ['Parsing symptoms & isolating hardware vs. OS', 'Checking current system specs', 'Structuring logical steps & choices']
       }
     };
 
-    const htmlEl = document.documentElement;
-    const bodyEl = document.body;
-    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const body = document.body;
+    const langSelect = document.getElementById('langSelect');
+    const urlText = document.getElementById('urlText');
+    const themeBtn = document.getElementById('themeBtn');
     const themeIcon = document.getElementById('themeIcon');
     const themeLabel = document.getElementById('themeLabel');
-    const langSelect = document.getElementById('langSelect');
-    const domainUrl = document.getElementById('domainUrl');
-    const chatBox = document.getElementById('chatBox');
-    const chatForm = document.getElementById('chatForm');
-    const messageInput = document.getElementById('messageInput');
-    const sidebarOptions = document.getElementById('sidebarOptions');
+    const toggleSpecsBar = document.getElementById('toggleSpecsBar');
+    const specsDrawer = document.getElementById('specsDrawer');
+    const stream = document.getElementById('stream');
+    const promptForm = document.getElementById('promptForm');
+    const promptInput = document.getElementById('promptInput');
 
-    function getStrings(lang) {
-      return UI_STRINGS[lang] || UI_STRINGS.en;
+    function t(lang) {
+      return TEXTS[lang] || TEXTS.en;
     }
 
-    const savedTheme = localStorage.getItem('mypc_theme');
-    if (savedTheme === 'light') {
-      htmlEl.classList.remove('dark');
+    if (localStorage.getItem('mypc_theme') === 'light') {
+      html.classList.remove('dark');
     }
 
-    function syncThemeLabel() {
-      const lang = langSelect.value;
-      const s = getStrings(lang);
-      const isDark = htmlEl.classList.contains('dark');
-      themeIcon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon text-slate-700';
+    function updateThemeUI() {
+      const s = t(langSelect.value);
+      const isDark = html.classList.contains('dark');
+      themeIcon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon text-zinc-700';
       themeLabel.textContent = isDark ? s.dark : s.light;
       localStorage.setItem('mypc_theme', isDark ? 'dark' : 'light');
     }
 
-    function renderSidebarOptions() {
-      const lang = langSelect.value;
-      const s = getStrings(lang);
-      sidebarOptions.innerHTML = '';
-      s.quickOptions.forEach((opt) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'text-start px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition font-medium text-xs sm:text-sm';
-        btn.textContent = opt;
-        btn.addEventListener('click', () => submitQuery(opt));
-        sidebarOptions.appendChild(btn);
-      });
+    themeBtn.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      updateThemeUI();
+    });
+
+    toggleSpecsBar.addEventListener('click', () => {
+      specsDrawer.classList.toggle('hidden');
+    });
+
+    function renderIntro() {
+      const s = t(langSelect.value);
+      stream.innerHTML = '';
+      addRockyTurn(s.hello, s.starters);
     }
 
-    function renderWelcomeMessage() {
-      const lang = langSelect.value;
-      const s = getStrings(lang);
-      chatBox.innerHTML = '';
-      appendBotMessage(s.greeting, s.quickOptions.slice(0, 4));
+    function applyLang(lang) {
+      const isRtl = RTL.has(lang);
+      html.lang = lang;
+      html.dir = isRtl ? 'rtl' : 'ltr';
+      body.classList.toggle('rtl-ui', isRtl);
+      body.classList.toggle('ltr-ui', !isRtl);
+      urlText.textContent = `https://mypc.com/${lang}/rocky`;
+
+      const s = t(lang);
+      document.getElementById('specsBtnLabel').textContent = s.specsBtn;
+      promptInput.placeholder = s.placeholder;
+      document.getElementById('submitLabel').textContent = s.submit;
+      document.getElementById('previewNote').textContent = s.previewNote;
+      document.getElementById('clearImgBtn').textContent = s.remove;
+      document.getElementById('specCpu').placeholder = s.cpuPh;
+      document.getElementById('specGpu').placeholder = s.gpuPh;
+      document.getElementById('specRam').placeholder = s.ramPh;
+      document.getElementById('specStorage').placeholder = s.storagePh;
+      document.getElementById('specOs').placeholder = s.osPh;
+
+      updateThemeUI();
+      renderIntro();
     }
 
-    function applyLanguage(lang, resetWelcome = false) {
-      const isRtl = RTL_LANGS.has(lang);
-      htmlEl.lang = lang;
-      htmlEl.dir = isRtl ? 'rtl' : 'ltr';
-      bodyEl.classList.toggle('rtl-font', isRtl);
-      bodyEl.classList.toggle('ltr-font', !isRtl);
-      domainUrl.textContent = `https://mypc.com/${lang}/rocky`;
+    langSelect.addEventListener('change', () => applyLang(langSelect.value));
+    document.getElementById('newSessionBtn').addEventListener('click', renderIntro);
 
-      const s = getStrings(lang);
-      document.getElementById('subBrandText').textContent = s.subBrand;
-      document.getElementById('specsTitle').innerHTML = `<i class="fa-solid fa-sliders text-blue-500"></i> ${s.specsTitle}`;
-      document.getElementById('clearSpecsBtn').textContent = s.clear;
-      document.getElementById('lblCpu').textContent = s.cpu;
-      document.getElementById('lblGpu').textContent = s.gpu;
-      document.getElementById('lblRam').textContent = s.ram;
-      document.getElementById('lblStorage').textContent = s.storage;
-      document.getElementById('lblOs').textContent = s.os;
-      document.getElementById('optionsBoxTitle').innerHTML = `<i class="fa-solid fa-brain text-indigo-500"></i> ${s.optionsBoxTitle}`;
-      document.getElementById('modeBadge').textContent = s.modeBadge;
-      document.getElementById('botSubtitle').textContent = s.botSubtitle;
-      document.getElementById('resetChatBtn').textContent = s.resetChat;
-      messageInput.placeholder = s.placeholder;
-      document.getElementById('sendBtnText').textContent = s.send;
-      document.getElementById('imgReadyText').textContent = s.imgReady;
+    // صورة مرفقة
+    let attachedImg = null;
+    const fileInput = document.getElementById('fileInput');
+    const previewBar = document.getElementById('previewBar');
+    const previewImg = document.getElementById('previewImg');
 
-      syncThemeLabel();
-      renderSidebarOptions();
-      if (resetWelcome || chatBox.children.length === 0) {
-        renderWelcomeMessage();
-      }
-    }
-
-    themeToggle.addEventListener('click', () => {
-      htmlEl.classList.toggle('dark');
-      syncThemeLabel();
-    });
-
-    langSelect.addEventListener('change', () => {
-      applyLanguage(langSelect.value, true);
-    });
-
-    document.getElementById('clearSpecsBtn').addEventListener('click', () => {
-      ['cpuInput', 'gpuInput', 'ramInput', 'storageInput', 'osInput'].forEach((id) => {
-        document.getElementById(id).value = '';
-      });
-    });
-
-    document.getElementById('resetChatBtn').addEventListener('click', () => {
-      renderWelcomeMessage();
-    });
-
-    // Image upload handling
-    let attachedImage = null;
-    const imageInput = document.getElementById('imageInput');
-    const imagePreviewBox = document.getElementById('imagePreviewBox');
-    const imagePreview = document.getElementById('imagePreview');
-
-    imageInput.addEventListener('change', (e) => {
+    fileInput.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        attachedImage = ev.target.result;
-        imagePreview.src = attachedImage;
-        imagePreviewBox.classList.remove('hidden');
+        attachedImg = ev.target.result;
+        previewImg.src = attachedImg;
+        previewBar.classList.remove('hidden');
+        previewBar.classList.add('flex');
       };
       reader.readAsDataURL(file);
     });
 
-    function clearImage() {
-      attachedImage = null;
-      imageInput.value = '';
-      imagePreview.src = '';
-      imagePreviewBox.classList.add('hidden');
+    function resetImg() {
+      attachedImg = null;
+      fileInput.value = '';
+      previewImg.src = '';
+      previewBar.classList.add('hidden');
+      previewBar.classList.remove('flex');
     }
-    document.getElementById('removeImageBtn').addEventListener('click', clearImage);
+    document.getElementById('clearImgBtn').addEventListener('click', resetImg);
 
-    function appendUserMessage(text, imgSrc) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'flex justify-end';
-      wrapper.innerHTML = `
-        <div class="bg-blue-600 text-white rounded-2xl rounded-tl-none p-3.5 text-sm max-w-xl shadow-sm space-y-2">
-          ${imgSrc ? `<img src="${imgSrc}" alt="Attached" class="w-44 rounded-lg border border-white/25" />` : ''}
-          ${text ? `<p class="leading-relaxed">${escapeHtml(text)}</p>` : ''}
+    function esc(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function addUserTurn(text, img) {
+      const div = document.createElement('div');
+      div.className = 'flex justify-end';
+      div.innerHTML = `
+        <div class="max-w-xl bg-emerald-500 text-zinc-950 rounded-2xl px-4 py-3 text-sm font-medium space-y-2 shadow-sm">
+          ${img ? `<img src="${img}" alt="Upload" class="w-44 rounded-xl border border-zinc-950/20" />` : ''}
+          ${text ? `<p class="leading-relaxed">${esc(text)}</p>` : ''}
         </div>
       `;
-      chatBox.appendChild(wrapper);
-      chatBox.scrollTop = chatBox.scrollHeight;
+      stream.appendChild(div);
+      stream.parentElement.scrollTop = stream.parentElement.scrollHeight;
     }
 
-    function appendBotMessage(htmlContent, choices = []) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'flex items-start gap-3 max-w-2xl';
+    function addThinkingCard(steps) {
+      const div = document.createElement('div');
+      div.className = 'bg-white dark:bg-[#111520] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3.5 text-xs text-zinc-500 dark:text-zinc-400 space-y-1.5';
+      div.innerHTML = `
+        <div class="font-bold text-emerald-500 flex items-center gap-2">
+          <i class="fa-solid fa-circle-notch fa-spin"></i>
+          <span>Rocky Reasoning</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${steps.map(st => `<span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-900">${esc(st)}</span>`).join('')}
+        </div>
+      `;
+      stream.appendChild(div);
+      stream.parentElement.scrollTop = stream.parentElement.scrollHeight;
+      return div;
+    }
 
-      const avatar = document.createElement('div');
-      avatar.className = 'w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 text-xs mt-0.5 shadow-sm';
-      avatar.innerHTML = '<i class="fa-solid fa-microchip"></i>';
+    function addRockyTurn(bodyHtml, choices = []) {
+      const div = document.createElement('div');
+      div.className = 'bg-white dark:bg-[#111520] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3.5';
 
-      const bubble = document.createElement('div');
-      bubble.className = 'bg-slate-100 dark:bg-slate-800 rounded-2xl rounded-tr-none p-3.5 text-sm leading-relaxed space-y-3 flex-1';
-      bubble.innerHTML = htmlContent;
+      const top = document.createElement('div');
+      top.className = 'flex items-center gap-2 text-xs font-bold text-emerald-500';
+      top.innerHTML = '<i class="fa-solid fa-microchip"></i><span>Rocky</span>';
 
-      if (choices.length > 0) {
-        const choicesWrap = document.createElement('div');
-        choicesWrap.className = 'flex flex-wrap gap-2 pt-1';
-        choices.forEach((choiceText) => {
+      const content = document.createElement('div');
+      content.className = 'text-sm leading-relaxed space-y-2.5';
+      content.innerHTML = bodyHtml;
+
+      div.appendChild(top);
+      div.appendChild(content);
+
+      if (choices.length) {
+        const grid = document.createElement('div');
+        grid.className = 'flex flex-wrap gap-2 pt-2 border-t border-zinc-200/80 dark:border-zinc-800/80';
+        choices.forEach((c) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'text-xs px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 transition font-medium';
-          btn.textContent = choiceText;
-          btn.addEventListener('click', () => submitQuery(choiceText));
-          choicesWrap.appendChild(btn);
+          btn.className = 'text-xs font-semibold px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 hover:bg-emerald-500 hover:text-zinc-950 border border-zinc-200 dark:border-zinc-700 transition';
+          btn.textContent = c;
+          btn.addEventListener('click', () => runAnalysis(c));
+          grid.appendChild(btn);
         });
-        bubble.appendChild(choicesWrap);
+        div.appendChild(grid);
       }
 
-      wrapper.appendChild(avatar);
-      wrapper.appendChild(bubble);
-      chatBox.appendChild(wrapper);
-      chatBox.scrollTop = chatBox.scrollHeight;
+      stream.appendChild(div);
+      stream.parentElement.scrollTop = stream.parentElement.scrollHeight;
     }
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
+    function solveLogically(query, hasImg, uiLang) {
+      const isAr = uiLang === 'ar' || /[\u0600-\u06FF]/.test(query);
+      const specs = [
+        document.getElementById('specCpu').value.trim() && `CPU: ${document.getElementById('specCpu').value.trim()}`,
+        document.getElementById('specGpu').value.trim() && `GPU: ${document.getElementById('specGpu').value.trim()}`,
+        document.getElementById('specRam').value.trim() && `RAM: ${document.getElementById('specRam').value.trim()}`,
+        document.getElementById('specStorage').value.trim() && `Storage: ${document.getElementById('specStorage').value.trim()}`,
+        document.getElementById('specOs').value.trim() && `OS: ${document.getElementById('specOs').value.trim()}`
+      ].filter(Boolean);
 
-    function submitQuery(textOverride = null) {
-      const text = (textOverride !== null ? textOverride : messageInput.value).trim();
-      const imgToSend = attachedImage;
-      if (!text && !imgToSend) return;
+      const q = query.toLowerCase();
+      const specBadge = specs.length
+        ? `<div class="text-xs font-mono bg-zinc-100 dark:bg-zinc-900 px-3 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-300">${esc(specs.join(' • '))}</div>`
+        : '';
 
-      appendUserMessage(text, imgToSend);
-      if (textOverride === null) messageInput.value = '';
-      clearImage();
+      if (isAr) {
+        let summary = 'المدخل يعتمد على فصل العوامل البرمجية عن العوامل المادية للوصول للسبب الحقيقي بأقل وقت:';
+        let actions = [
+          'راقب استهلاك الموارد (CPU / RAM / Disk) وقت حدوث المشكلة لتحديد أين يقع الضغط.',
+          'غيّر عاملاً واحداً فقط في كل مرة حتى تعرف أي إجراء أحدث فرقاً فعلياً.'
+        ];
+        let options = ['يحدث تحت الضغط فقط', 'يحدث حتى في وضع الخمول', 'تظهر رسالة خطأ أو توقف'];
 
-      const currentSpecs = {
-        cpu: document.getElementById('cpuInput').value.trim(),
-        gpu: document.getElementById('gpuInput').value.trim(),
-        ram: document.getElementById('ramInput').value.trim(),
-        storage: document.getElementById('storageInput').value.trim(),
-        os: document.getElementById('osInput').value.trim()
+        if (/بط|علق|تقط|ثق|disk|hdd|ssd|ram/i.test(q)) {
+          summary = 'البطء أو التعليق ينتج غالباً عن تشبع قرص التخزين أو امتلاء الذاكرة أو كثرة العمليات الخلفية:';
+          actions = [
+            'افتح مدير المهام وتحقق أي عنصر يصل إلى 90%–100% أثناء البطء.',
+            'خفف البرامج التي تعمل تلقائياً عند الإقلاع وأغلق المهام الخلفية غير الضرورية.',
+            'إذا كان النظام على قرص تقليدي (HDD)، فإن نقله إلى قرص SSD يرفع سرعة الاستجابة بشكل جذري.'
+          ];
+          options = ['القرص Disk يصل 100%', 'الرام RAM ممتلئة', 'البطء في برنامج أو لعبة محددة'];
+        } else if (/حرار|سخ|مروح|temp|heat|fan/i.test(q)) {
+          summary = 'ارتفاع الحرارة يعيق الأداء عبر خفض الترددات تلقائياً (Thermal Throttling) لحماية القطع:';
+          actions = [
+            'تحقق من مسار الهواء وتنظيف الغبار عن المراوح والمشتت الحراري.',
+            'قارن الحرارة في الخمول مقابل الضغط لتحديد هل المشكلة تبريد عام أم ضغط عالٍ.',
+            'إذا كانت الحرارة مرتفعة سريعاً رغم التهوية، فافحص المعجون الحراري وتثبيت المبرد.'
+          ];
+          options = ['الحرارة عالية في الخمول', 'الحرارة عالية تحت الضغط', 'كيف أراقب الحرارة؟'];
+        } else if (/زرق|bsod|يطفي|يفصل|اعاد|restart|crash/i.test(q)) {
+          summary = 'الشاشات الزرقاء أو الانطفاء المفاجئ يرتبط غالباً بعدم استقرار الرام، أو تعارض التعريفات، أو الطاقة:';
+          actions = [
+            'سجّل رمز الخطأ (Stop Code) أو راقب هل الجهاز يفصل كلياً أم يعيد التشغيل.',
+            'أعد تركيب شرائح الرام أو اختبرها بشريحة واحدة لاستبعاد خلل في الذاكرة.',
+            'راجع آخر تحديث أو تعريف تم تثبيته قبل بدء المشكلة.'
+          ];
+          options = ['لدي رمز الخطأ BSOD', 'ينطفئ فجأة بدون شاشة زرقاء', 'بدأ بعد تحديث أو تعريف'];
+        } else if (/شاش|عرض|الوان|خطوط|gpu|driver|display/i.test(q)) {
+          summary = 'مشاكل العرض تتوزع بين الكابل والمنفذ، أو تعريف كرت الشاشة، أو الشريحة الرسومية:';
+          actions = [
+            'جرّب كابل عرض آخر أو منفذاً مختلفاً واستبعد الشاشة نفسها.',
+            'أعد تثبيت تعريف كرت الشاشة بشكل نظيف أو جرب إصداراً مستقراً.',
+            'إذا ظهر التشويش حتى قبل دخول النظام، فاحتمال الخلل المادي في كرت الشاشة أعلى.'
+          ];
+          options = ['يظهر قبل دخول النظام', 'انقطاع مفاجئ للإشارة', 'بدأ بعد تحديث التعريف'];
+        }
+
+        if (hasImg) {
+          actions.unshift('تم استلام الصورة؛ تأكد من وضوح النص أو مكان الخلل لإدخاله في التشخيص.');
+        }
+
+        return {
+          html: `
+            <p>${esc(summary)}</p>
+            ${specBadge}
+            <ul class="list-disc pr-5 space-y-1.5">
+              ${actions.map(a => `<li>${esc(a)}</li>`).join('')}
+            </ul>
+          `,
+          choices: options
+        };
+      }
+
+      return {
+        html: `
+          <p>${esc(`Logical breakdown for "${query}": isolate software vs. hardware by checking live utilization and temperatures, testing one change at a time, and observing whether the behavior is reproducible.`)}</p>
+          ${specBadge}
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>${esc('Check CPU, RAM, and disk utilization plus thermal readings when the issue occurs.')}</li>
+            <li>${esc('Revert or test recent driver, OS, or hardware changes one by one.')}</li>
+            ${hasImg ? `<li>${esc('Image attached; verify error text or hardware detail is sharp for accurate follow-up.')}</li>` : ''}
+          </ul>
+        `,
+        choices: ['Under load only', 'Even at idle', 'Error code / crash', 'Display / driver issue']
       };
+    }
 
-      const result = TechnicalBrain.diagnose(text || 'فحص صورة', currentSpecs, langSelect.value, Boolean(imgToSend));
+    function runAnalysis(overrideText = null) {
+      const text = (overrideText !== null ? overrideText : promptInput.value).trim();
+      const img = attachedImg;
+      if (!text && !img) return;
+
+      addUserTurn(text, img);
+      if (overrideText === null) promptInput.value = '';
+      resetImg();
+
+      const lang = langSelect.value;
+      const s = t(lang);
+      const thinkingEl = addThinkingCard(s.thinking);
 
       setTimeout(() => {
-        appendBotMessage(result.html, result.choices);
-      }, 250);
+        thinkingEl.remove();
+        const res = solveLogically(text || 'image', Boolean(img), lang);
+        addRockyTurn(res.html, res.choices);
+      }, 400);
     }
 
-    chatForm.addEventListener('submit', (e) => {
+    promptForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      submitQuery();
+      runAnalysis();
     });
 
-    // Init Application
-    applyLanguage('ar', true);
+    applyLang('ar');
   </script>
 </body>
 </html>
